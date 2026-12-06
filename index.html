@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartRoom Guardian — EGB 4143 Real-Time Embedded Systems</title>
+<meta name="description" content="Web-based project report for SmartRoom Guardian, an ESP32-C3 + ESP RainMaker room monitoring system. Covers hardware design, FreeRTOS firmware, cloud integration, push notifications, voice control, OTA and ESP Insights." />
+<style>
+  :root{
+    --bg:#f6f8fb;
+    --surface:#ffffff;
+    --ink:#1b2430;
+    --muted:#5b6b7c;
+    --line:#e3e9f1;
+    --brand:#0e7490;        /* deep teal */
+    --brand-2:#155e75;
+    --accent:#0ea5a4;
+    --accent-soft:#e0f2f1;
+    --warn:#b45309;
+    --warn-bg:#fef3e2;
+    --code:#0f172a;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.18);
+    --mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,30,42,.96);
+    backdrop-filter:blur(8px);
+    color:#eaf3f5;
+    box-shadow:0 1px 0 rgba(255,255,255,.06);
+  }
+  .topbar-inner{
+    max-width:1180px;margin:0 auto;padding:0 20px;
+    display:flex;align-items:center;gap:18px;height:60px;
+  }
+  .brand-mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+  .brand-mark .dot{
+    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,#22d3ee,#0ea5a4);
+    display:grid;place-items:center;color:#062a2e;font-size:15px;font-weight:800;
+  }
+  .nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+  .nav a{
+    color:#cfe3ea;padding:8px 11px;border-radius:8px;font-size:.9rem;font-weight:500;
+  }
+  .nav a:hover{background:rgba(255,255,255,.08);text-decoration:none;color:#fff}
+  .nav a.active{background:rgba(34,211,238,.16);color:#7dd3fc}
+  .menu-btn{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.2);
+    color:#eaf3f5;border-radius:8px;padding:7px 11px;font-size:15px;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 85% -10%,rgba(34,211,238,.18),transparent 60%),
+      linear-gradient(160deg,#0b1e2a,#0f3a46 60%,#0e4b54);
+    color:#eaf6f8;
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;padding:64px 20px 56px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:#7dd3fc;background:rgba(34,211,238,.10);
+    border:1px solid rgba(34,211,238,.25);padding:5px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  .hero h1{font-size:2.7rem;line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
+  .hero h1 .accent{color:#5eead4}
+  .hero .lede{font-size:1.13rem;color:#cfe6ec;max-width:56ch;margin:0 0 22px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.9rem;color:#b8d5dd;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+  .hero-meta b{color:#eaf6f8;font-weight:600;display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc}
+  .hero-card{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;padding:18px;text-align:center;backdrop-filter:blur(6px);
+  }
+  .hero-card img{width:100%;max-width:220px;border-radius:12px;box-shadow:0 12px 40px -12px rgba(0,0,0,.6)}
+  .hero-card .cap{margin-top:10px;font-size:.8rem;color:#a9cdd6}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .kicker{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  h2{font-size:1.9rem;margin:6px 0 8px;letter-spacing:-.4px}
+  .lead{color:var(--muted);max-width:70ch;margin:0 0 26px}
+  h3{font-size:1.25rem;margin:34px 0 10px;letter-spacing:-.2px}
+  h4{font-size:1.02rem;margin:22px 0 8px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin:4px 0}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}.hero-inner{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 22px;
+  }
+  .card h3{margin-top:0}
+  .card .tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .stat{font-size:1.9rem;font-weight:800;color:var(--brand-2);line-height:1.1;margin:4px 0}
+  .stat small{font-size:.85rem;font-weight:600;color:var(--muted)}
+
+  /* ---------- Callouts ---------- */
+  .callout{
+    border-left:4px solid var(--accent);background:var(--accent-soft);
+    border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;color:#134e4a;
+  }
+  .callout.warn{border-color:var(--warn);background:var(--warn-bg);color:#7c3a0a}
+  .callout b{display:block;margin-bottom:2px}
+
+  /* ---------- Tables ---------- */
+  .table-scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);margin:16px 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+  th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#eef4f6;color:#12343c;font-weight:700;white-space:nowrap;position:sticky;top:0}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#f7fafc}
+  td code,th code{font-family:var(--mono);font-size:.84em;background:#eef2f6;padding:1px 5px;border-radius:5px}
+
+  /* ---------- Figures ---------- */
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:18px 0;cursor:zoom-in}
+  .fig img{display:block;width:100%;height:auto;background:#fff}
+  .fig figcaption{padding:11px 14px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+  .fig figcaption b{color:var(--ink)}
+  .fig-wrap{display:grid;gap:18px}
+  .fig.tall img{max-height:560px;object-fit:contain;background:#fff}
+
+  /* ---------- Code ---------- */
+  pre{
+    background:var(--code);color:#dbeafe;border-radius:12px;padding:18px 20px;overflow-x:auto;
+    font-family:var(--mono);font-size:.85rem;line-height:1.55;margin:16px 0;
+  }
+  pre .c{color:#64748b}
+  code{font-family:var(--mono)}
+
+  /* ---------- Chips / feature list ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .chip{background:#eef6f6;color:#0e4b54;border:1px solid #cde9e8;border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:600}
+
+  .feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+  .feature{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+  .feature b{display:block;margin-bottom:4px;color:var(--brand-2)}
+  .feature p{margin:0;color:var(--muted);font-size:.92rem}
+
+  /* ---------- Video placeholder ---------- */
+  .video-ph{
+    background:linear-gradient(160deg,#0b1e2a,#123f49);border-radius:16px;aspect-ratio:16/9;
+    display:grid;place-items:center;text-align:center;color:#cfe6ec;padding:30px;border:1px dashed rgba(255,255,255,.25);
+  }
+  .video-ph .play{width:66px;height:66px;border-radius:50%;background:rgba(34,211,238,.2);border:2px solid #5eead4;
+    display:grid;place-items:center;font-size:26px;margin:0 auto 14px}
+  .video-ph code{color:#7dd3fc}
+  .video-embed{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#000;margin:8px 0}
+  .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;background:rgba(8,15,22,.92);display:none;align-items:center;justify-content:center;z-index:200;padding:30px;flex-direction:column}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:84vh;border-radius:8px;background:#fff}
+  .lightbox .lb-cap{color:#cfe6ec;margin-top:14px;font-size:.9rem;max-width:70ch;text-align:center}
+  .lightbox .lb-close{position:absolute;top:20px;right:26px;color:#fff;font-size:32px;background:none;border:none;cursor:pointer}
+
+  footer{background:#0b1e2a;color:#9fb9c2;padding:44px 0;font-size:.88rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+  footer b{color:#eaf6f8}
+
+  @media(max-width:760px){
+    .hero h1{font-size:2rem}
+    .nav{display:none;position:absolute;top:60px;left:0;right:0;background:#0b1e2a;flex-direction:column;padding:10px}
+    .nav.open{display:flex}
+    .menu-btn{display:block}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark"><span class="dot">SG</span><span>SmartRoom Guardian</span></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#firmware">Firmware</a>
+      <a href="#results">Results</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#conclusion">Conclusion</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">EGB 4143 · Real-Time Embedded Systems · September 2026</span>
+      <h1>SmartRoom <span class="accent">Guardian</span></h1>
+      <p class="lede">An ESP32-C3 room monitor that keeps watch over temperature, humidity and light — and acts on them. It switches the lamp and fan automatically, alerts you when conditions turn bad, and stays recoverable through Wi-Fi drops and power cuts.</p>
+      <div class="hero-meta">
+        <div><b>Students</b>Brendon Lee Jian Hao (22007397)<br>Alan Koo Nge Xun (22007562)</div>
+        <div><b>Instructor</b>Assoc Prof Ir. Dr. Mohd Zuki Yusoff</div>
+        <div><b>Platform</b>ESP32-C3 · ESP-IDF · FreeRTOS<br>ESP RainMaker · ESP Insights</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="assets/cover_logo.jpg" alt="SmartRoom Guardian prototype" />
+      <div class="cap">SmartRoom Guardian prototype</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== OVERVIEW ===================== -->
+<section id="overview">
+  <div class="wrap">
+    <div class="kicker">01 · Project Overview &amp; Concepts</div>
+    <h2>Why a room guardian?</h2>
+    <p class="lead">A two-sensor project that grows into a complete, cloud-connected IoT device — built for the conditions of a UTP hostel room.</p>
+
+    <h3>1.1 Motivation</h3>
+    <p>The project is limited to a <strong>DHT11</strong> sensor and an <strong>LDR</strong>, which together provide temperature, humidity and light measurements — so a room monitor was the natural fit. UTP hostel rooms heat up in the afternoon, stay damp at night, and often have the light left on while sunlight streams in. Towards the end of the year, prolonged rainfall raises indoor humidity further and encourages mould. These conditions usually go unnoticed until the occupant returns.</p>
+    <p><strong>SmartRoom Guardian</strong> monitors the room continuously, switches the lamp and fan automatically when conditions warrant, and pushes notifications when attention is needed. Manual control stays available at any time through the RainMaker app, voice commands, or the buttons on the board.</p>
+
+    <h3>1.2 Objectives</h3>
+    <ul>
+      <li>Measure temperature, humidity and light continuously, deriving the <strong>heat index</strong>, a comfort label, estimated lux and a day/night status from the raw data.</li>
+      <li>Let the lamp follow ambient daylight and the fan follow temperature, with a manual override for either.</li>
+      <li>Display all data in — and permit control from — the <strong>ESP RainMaker</strong> app.</li>
+      <li>Send <strong>push notifications</strong> when conditions exceed a defined limit.</li>
+      <li>Implement the firmware as a set of <strong>event-driven FreeRTOS tasks</strong> with no blocking delays.</li>
+      <li>Support <strong>voice assistants</strong>, <strong>over-the-air (OTA)</strong> updates and the <strong>ESP Insights</strong> dashboard.</li>
+      <li>Recover autonomously from Wi-Fi drops and power cuts, with a physical button to force reconnection.</li>
+    </ul>
+
+    <h3>1.3 Distinctive features</h3>
+    <p>Beyond the mandatory brief, the following features make the device genuinely useful in a real room.</p>
+    <div class="feature-list">
+      <div class="feature"><b>Daylight-following lamp</b><p>Below the configured dark level the lamp turns on and brightens as the room darkens, switching off once daylight returns — with an 8&nbsp;% hysteresis margin to stop flickering at dusk.</p></div>
+      <div class="feature"><b>Heat-index alerts</b><p>Temperature alone misleads in a humid climate. The firmware computes heat index with the NOAA (Rothfusz) formula and alerts above 31&nbsp;°C for the demo.</p></div>
+      <div class="feature"><b>Fan that scales with heat</b><p>The fan starts at the <em>Fan On Temp</em> setting and steps one speed per extra degree, up to level 5, turning off 1&nbsp;°C below the start point.</p></div>
+      <div class="feature"><b>Sensor self-check</b><p>Three failed DHT11 readings in a row raise a “Sensor fault” notification on the OLED and in RainMaker — handy for spotting a loose wire.</p></div>
+      <div class="feature"><b>Graded reset button</b><p>One button, three actions: short press reconnects, 3&nbsp;s hold erases Wi-Fi credentials, 10&nbsp;s hold factory-resets. The buzzer and OLED preview the action.</p></div>
+      <div class="feature"><b>OTA confirmation</b><p>After an update the board compares versions and reports “Firmware updated OTA: 1.0.0 → 1.0.1” to confirm success.</p></div>
+    </div>
+
+    <h3>1.4 Background concepts</h3>
+    <h4>IoT system architecture</h4>
+    <p>Three layers. The bottom is <strong>hardware</strong> — the ESP32-C3 with sensors, LEDs, buzzer and display. The middle is the <strong>network</strong> — Wi-Fi plus a secure MQTT connection to Espressif's RainMaker cloud (hosted on AWS IoT). The top is the <strong>user-facing services</strong> — the RainMaker app, Google Home / Gemini, and the ESP Insights dashboard.</p>
+
+    <h4>ESP RainMaker</h4>
+    <p>RainMaker is Espressif's prebuilt IoT cloud. In firmware the board is a <em>node</em> of <em>devices</em> (Lamp, Fan), each with parameters such as Power or Brightness. The cloud stores these values, shows them in the app, forwards commands to the board, sends push notifications, runs OTA jobs, and integrates with Gemini and Google Home. During Bluetooth provisioning the app obtains a unique security certificate for the board (<em>assisted claiming</em>) and links it to the user's account.</p>
+
+    <h4>MQTT</h4>
+    <p>A lightweight publish/subscribe protocol. The board keeps one encrypted connection open to the cloud, publishing readings and receiving commands. Because the connection is always open, a command from the app or Gemini arrives almost instantly — something polling could never achieve.</p>
+
+    <h4>FreeRTOS mechanisms</h4>
+    <p>FreeRTOS is the real-time kernel built into ESP-IDF. Instead of a superloop, the firmware runs as several tasks that the scheduler switches between by priority.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tool</th><th>Application in this project</th></tr></thead>
+        <tbody>
+          <tr><td>Tasks &amp; priorities</td><td>Eight jobs (sensing, cloud, alerts, commands, OTA, connectivity, buttons, display), each with a priority matching its urgency.</td></tr>
+          <tr><td>Queues</td><td>Tasks pass copies of messages, so no two tasks ever write the same buffer.</td></tr>
+          <tr><td>Mailbox (queue of 1)</td><td>The cloud and alert tasks always see the newest reading; stale ones are overwritten instead of piling up.</td></tr>
+          <tr><td>Event group</td><td>A set of shared flags (Wi-Fi up, cloud up, OTA running…) any task can wait on.</td></tr>
+          <tr><td>Mutex</td><td>Protects shared system state from half-updated reads and prevents priority inversion.</td></tr>
+          <tr><td>Binary semaphore</td><td>Inside the DHT11 driver, waits for the end of the 20&nbsp;ms start pulse.</td></tr>
+          <tr><td>Task notification</td><td>A cheap way to wake the sensor and display tasks.</td></tr>
+          <tr><td>Software timers</td><td>Drive the sampling period, Wi-Fi retry delays and buzzer patterns.</td></tr>
+          <tr><td>Interrupt deferral</td><td>The button ISR only records the press time; real work happens in a normal task.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>OTA updates and rollback</h4>
+    <p>Flash is split into two application slots. A new image downloads into the spare slot while the board runs from the other. After reboot the new image stays provisional until it reconnects to the cloud; otherwise the bootloader reverts — so a faulty update can't brick the board.</p>
+
+    <h4>ESP Insights</h4>
+    <p>Espressif's remote health dashboard collects memory usage, Wi-Fi signal strength, reboot reasons, error logs, crash dumps and custom values, shown as graphs over the same MQTT connection — no extra network setup needed.</p>
+  </div>
+</section>
+
+<!-- ===================== HARDWARE ===================== -->
+<section id="hardware">
+  <div class="wrap">
+    <div class="kicker">02 · Hardware Design</div>
+    <h2>Hardware</h2>
+    <p class="lead">A single breadboard built around the Seeed XIAO ESP32-C3, chosen for its size, native USB flashing/logging, and prior use in the lab tasks.</p>
+
+    <h3>2.1 Block diagram</h3>
+    <figure class="fig"><img src="assets/fig1_block_diagram.png" alt="Block diagram" loading="lazy"><figcaption><b>Figure 1.</b> How the parts and services connect.</figcaption></figure>
+
+    <h3>2.2 Schematic</h3>
+    <figure class="fig"><img src="assets/fig2_schematic.png" alt="Schematic drawing" loading="lazy"><figcaption><b>Figure 2.</b> Complete circuit schematic.</figcaption></figure>
+    <figure class="fig"><img src="assets/schematic_block.png" alt="Schematic and block diagram" loading="lazy"><figcaption><b>Figure 2b.</b> Schematic and block diagram (full view).</figcaption></figure>
+
+    <h3>2.3 Pin assignment</h3>
+    <p>Pin selection on the ESP32-C3 needs care because <strong>GPIO2, GPIO8 and GPIO9 are strapping pins</strong>, sampled at reset to choose boot mode. Only signals that idle <em>HIGH</em> were connected to these pins, guaranteeing a normal boot.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Signal</th><th>XIAO Pin</th><th>GPIO</th><th>Peripheral</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>DHT11 DATA</td><td>D0</td><td>2</td><td>GPIO open-drain</td><td>Strapping pin; the 10&nbsp;kΩ pull-up keeps it HIGH during reset.</td></tr>
+          <tr><td>LDR divider</td><td>D1</td><td>3</td><td>ADC1_CH3, 12&nbsp;dB</td><td>ADC1 keeps working while Wi-Fi is on (ADC2 does not).</td></tr>
+          <tr><td>Lamp LED</td><td>D2</td><td>4</td><td>LEDC CH0, 5&nbsp;kHz, 10-bit</td><td>Brightness uses a gamma curve for even appearance.</td></tr>
+          <tr><td>Fan LED / MOSFET</td><td>D3</td><td>5</td><td>LEDC CH1</td><td>Speed 1–5 maps to 20–100&nbsp;% duty.</td></tr>
+          <tr><td>NET button</td><td>D4</td><td>6</td><td>GPIO interrupt</td><td>Internal pull-up, active LOW.</td></tr>
+          <tr><td>LOCAL button</td><td>D6</td><td>21</td><td>GPIO interrupt</td><td>Internal pull-up, active LOW. Moved from GPIO7 after a solder bridge (§6).</td></tr>
+          <tr><td>OLED SDA</td><td>D8</td><td>8</td><td>I2C0, 400&nbsp;kHz</td><td>Strapping pin; I2C pull-ups keep it HIGH.</td></tr>
+          <tr><td>OLED SCL</td><td>D9</td><td>9</td><td>I2C0</td><td>Shared with BOOT button, also HIGH at rest.</td></tr>
+          <tr><td>Buzzer</td><td>D10</td><td>10</td><td>GPIO on/off</td><td>Active buzzer switched through an NPN transistor.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.4 Design calculations</h3>
+    <h4>LDR → lux</h4>
+    <p>The LDR is the upper half of a voltage divider with a fixed 10&nbsp;kΩ resistor below. Higher illumination lowers LDR resistance and raises the ADC voltage. LDR resistance is computed from the voltage, then the GL5528 power law (≈15&nbsp;kΩ at 10&nbsp;lux, γ&nbsp;=&nbsp;0.7) converts it to approximate lux:</p>
+    <pre>R_LDR = R_f · (Vcc − V) / V
+lux   = 10 · (R_10 / R_LDR)^(1/γ)
+
+Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 lux</pre>
+    <p>Each reading averages sixteen ADC samples and passes through ESP-IDF curve-fitting calibration to remove the ESP32-C3 ADC offset. Lux is an estimate (LDR units vary), but it tracks lighting changes reliably.</p>
+
+    <h4>LED and buzzer current</h4>
+    <p>Each LED draws ≈ (3.3&nbsp;V − 2.0&nbsp;V) / 220&nbsp;Ω = <strong>5.9&nbsp;mA</strong>, well within GPIO limits. The active buzzer needs 25–30&nbsp;mA — too much for a pin — so it's switched by an S8050 NPN, with only ≈ (3.3 − 0.7) / 1&nbsp;kΩ = <strong>2.6&nbsp;mA</strong> of base current from the pin.</p>
+
+    <h4>Power usage</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Load</th><th>Typical current</th></tr></thead>
+        <tbody>
+          <tr><td>ESP32-C3 with Wi-Fi (average / transmit peak)</td><td>~80 mA / 350 mA</td></tr>
+          <tr><td>DHT11 while measuring</td><td>~1 mA</td></tr>
+          <tr><td>SSD1306 128×32 OLED (half pixels lit)</td><td>~10 mA</td></tr>
+          <tr><td>Two LEDs at full brightness</td><td>~12 mA</td></tr>
+          <tr><td>Buzzer during an alert</td><td>~30 mA</td></tr>
+          <tr><td><strong>Total average</strong></td><td><strong>Under 150 mA — well inside a 500 mA USB port</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.5 List of components</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Qty</th><th>Component</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Seeed XIAO ESP32C3</td><td>Microcontroller, Wi-Fi, Bluetooth for setup</td></tr>
+          <tr><td>1</td><td>DHT11 module</td><td>Temperature and humidity</td></tr>
+          <tr><td>1</td><td>GL5528 LDR + 10 kΩ</td><td>Ambient light</td></tr>
+          <tr><td>1</td><td>SSD1306 0.91″ I2C OLED</td><td>Local status display</td></tr>
+          <tr><td>2</td><td>5 mm LED + 220 Ω</td><td>Lamp and fan indicators (PWM)</td></tr>
+          <tr><td>1</td><td>Active buzzer + S8050 NPN + 1 kΩ</td><td>Audible alerts and feedback</td></tr>
+          <tr><td>2</td><td>Tactile push buttons</td><td>NET (reset/reconnect) and LOCAL (lamp/mute)</td></tr>
+          <tr><td>1</td><td>10 kΩ resistor</td><td>Pull-up for DHT11 data</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FIRMWARE ===================== -->
+<section id="firmware">
+  <div class="wrap">
+    <div class="kicker">03 · Firmware Development</div>
+    <h2>Firmware</h2>
+    <p class="lead">Written in C on ESP-IDF v6.1 — no Arduino code — organised as eight event-driven FreeRTOS tasks.</p>
+
+    <h3>3.1 Tools &amp; code organisation</h3>
+    <p>ESP RainMaker and ESP Insights come from Espressif's component registry; provisioning and Insights helpers come from the <code>esp-rainmaker</code> examples. A custom partition table provides two 1.875&nbsp;MB OTA slots, a crash-dump partition (for Insights crash reports) and a small area for the cloud certificate.</p>
+    <pre>smartroom-guardian/
+|-- CMakeLists.txt          <span class="c"># PROJECT_VER, RMAKER_PATH</span>
+|-- partitions.csv / sdkconfig.defaults
+|-- managed_components      <span class="c"># RainMaker components</span>
+|-- README.md
+`-- main/
+    |-- app_main.c          <span class="c"># boot sequence</span>
+    |-- app_config.h        <span class="c"># pins, thresholds, priorities, stack sizes</span>
+    |-- app_types.h         <span class="c"># message types, event flags, RTOS handles</span>
+    |-- app_state.c/.h      <span class="c"># shared state behind a mutex</span>
+    |-- drivers/            <span class="c"># dht11, ldr, ssd1306 + font, buzzer, actuators</span>
+    |-- cloud/              <span class="c"># rmaker_app (node model), insights_app</span>
+    `-- tasks/              <span class="c"># sensor, cloud, notify, cmd, ota, conn, button, display</span></pre>
+
+    <h3>3.2 Power-up sequence</h3>
+    <p>The boot order follows Espressif's RainMaker examples: storage, shared state, drivers and the network stack initialise first, then the RainMaker model, then the application tasks — only then does the board attempt to connect. Wi-Fi credentials and last lamp/fan settings live in flash, so the board resumes its previous state after a power cut.</p>
+    <figure class="fig"><img src="assets/fig3_boot_sequence.jpg" alt="Boot sequence" loading="lazy"><figcaption><b>Figure 3.</b> Boot sequence and power-cut recovery.</figcaption></figure>
+
+    <h3>3.3 RainMaker device model</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Device (type)</th><th>Parameters</th><th>Access</th><th>Voice assistant</th></tr></thead>
+        <tbody>
+          <tr><td>Room Temperature <code>temp-sensor</code></td><td>Temperature</td><td>Read</td><td>“what's the room temperature”</td></tr>
+          <tr><td>Lamp <code>light</code></td><td>Power, Brightness, Auto</td><td>Read/write, saved</td><td>“turn on the lamp”, “set lamp to 40%”</td></tr>
+          <tr><td>Fan <code>fan</code></td><td>Power, Speed (0–5), Auto</td><td>Read/write, saved</td><td>“turn on the fan”, “set fan speed to 3”</td></tr>
+          <tr><td>Alarm <code>switch</code></td><td>Power (buzzer armed)</td><td>Read/write, saved</td><td>“turn off the alarm”</td></tr>
+          <tr><td>Climate Monitor <code>other</code></td><td>Humidity, Heat Index, Light, Lux, Comfort, Daylight, Alert, Alert Count, RSSI, Uptime, Firmware, Status</td><td>Read</td><td>—</td></tr>
+          <tr><td>Climate Monitor <code>other</code></td><td>Temp High, Humidity High, Dark Level, Fan On Temp, Interval (sliders)</td><td>Read/write, saved</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.4 RTOS design</h3>
+    <p>Eight tasks run concurrently, each blocked until a relevant event occurs — a timer expiry, an arriving message, or an event-flag change. <strong>No task uses a polling loop with <code>vTaskDelay()</code>.</strong></p>
+    <figure class="fig"><img src="assets/fig4_tasks_queues.png" alt="Tasks and queues" loading="lazy"><figcaption><b>Figure 4.</b> Tasks, queues and synchronisation objects.</figcaption></figure>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Task</th><th>Prio</th><th>Waits for</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>sensor</code></td><td>5</td><td>Notification from the periodic software timer</td><td>Reads DHT11 + LDR, computes heat index / comfort / day-night, hands the sample to other tasks.</td></tr>
+          <tr><td>2</td><td><code>cloud</code></td><td>4</td><td>The “cloud up” flag, then newest sample (60&nbsp;s heartbeat timeout)</td><td>Decides when a reading is worth sending, reports it, refreshes the cloud after reconnect.</td></tr>
+          <tr><td>3</td><td><code>notify</code></td><td>4</td><td>The newest sample</td><td>Checks limits, sends push alerts, sounds the buzzer, holds alerts while offline.</td></tr>
+          <tr><td>4</td><td><code>cmd</code> (voice)</td><td>6</td><td>The command queue</td><td>The only task allowed to change lamp/fan/alarm; handles app, voice, button, schedule and automatic commands.</td></tr>
+          <tr><td>5</td><td><code>ota</code></td><td>3</td><td>OTA events from RainMaker</td><td>Shows OTA progress, pauses uploads during updates, announces the new version.</td></tr>
+          <tr><td>6</td><td><code>conn</code></td><td>5</td><td>Wi-Fi, IP and MQTT events</td><td>Retries the connection with growing delays, handles the reconnect button, restarts after 15&nbsp;min offline.</td></tr>
+          <tr><td>7</td><td><code>button</code></td><td>7</td><td>Button edges from the interrupt (200&nbsp;ms timeout while held)</td><td>Debounces buttons, distinguishes short / 3&nbsp;s / 10&nbsp;s presses.</td></tr>
+          <tr><td>8</td><td><code>display</code></td><td>2</td><td>A notification, or 1&nbsp;s at most</td><td>Redraws the OLED from a snapshot of shared state.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Rationale for priorities</h4>
+    <ul>
+      <li><strong>Button (7)</strong> is highest — a reset request must never be ignored; it runs only microseconds per press.</li>
+      <li><strong>Command (6)</strong> is next so a “lamp on” from Gemini or the app takes effect before anything else runs.</li>
+      <li><strong>Sensor &amp; connectivity (5)</strong> are timing-sensitive but tolerate a few milliseconds of delay.</li>
+      <li><strong>Cloud &amp; notify (4)</strong> spend most of their time waiting on network responses.</li>
+      <li><strong>OTA (3)</strong> and <strong>display (2)</strong> are supervisory/display functions and take the remaining CPU time.</li>
+    </ul>
+
+    <h4>Elimination of blocking delays</h4>
+    <p>Every wait is on an RTOS object. Sampling is driven by a software timer, Wi-Fi retries by a one-shot timer, buzzer patterns by an <code>esp_timer</code> state machine, and the DHT11's 20&nbsp;ms start pulse by a timer that releases a semaphore. The only busy-wait is the ≈4.5&nbsp;ms while the DHT11 sends its 40 data bits (pulses of 26–70&nbsp;µs), executed inside a critical section for accuracy.</p>
+
+    <h4>Intertask data sharing</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Object</th><th>Type / size</th><th>From → to</th><th>Why this choice</th></tr></thead>
+        <tbody>
+          <tr><td><code>g_q_cloud</code></td><td>Queue of 1 (mailbox)</td><td>sensor → cloud</td><td>Newest sample wins; nothing piles up while offline.</td></tr>
+          <tr><td><code>g_q_notify</code></td><td>Queue of 1 (mailbox)</td><td>sensor → notify</td><td>Alerts are always judged on fresh data.</td></tr>
+          <tr><td><code>g_q_cmd</code></td><td>Queue of 12</td><td>RainMaker callback, buttons, sensor → cmd</td><td>Every actuator change on one line, so they never clash.</td></tr>
+          <tr><td><code>g_q_net</code></td><td>Queue of 10</td><td>event handlers, button, timer → conn</td><td>Keeps event handlers short and nonblocking.</td></tr>
+          <tr><td><code>g_q_ota</code></td><td>Queue of 6</td><td>OTA event handler → ota</td><td>Separates app code from RainMaker's OTA internals.</td></tr>
+          <tr><td><code>g_q_btn</code></td><td>Queue of 16</td><td>GPIO interrupt → button</td><td>Moves button logic out of the interrupt.</td></tr>
+          <tr><td><code>g_sys_events</code></td><td>Event group</td><td>handlers and ota → cloud, notify, display</td><td>Wi-Fi, IP, MQTT, OTA, resync and setup flags.</td></tr>
+          <tr><td><code>app_state</code> mutex</td><td>Mutex</td><td>all tasks</td><td>Everyone reads a consistent snapshot.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.5 Task flowcharts</h3>
+    <div class="fig-wrap">
+      <figure class="fig tall"><img src="assets/fig5_flowchart_task1_sensor.png" alt="Task 1 flowchart" loading="lazy"><figcaption><b>Figure 5.</b> Flowchart of Task 1 — reading the sensors.</figcaption></figure>
+      <figure class="fig tall"><img src="assets/fig6_flowchart_task3_notify.png" alt="Task 3 flowchart" loading="lazy"><figcaption><b>Figure 6.</b> Flowchart of Task 3 — deciding when to alert.</figcaption></figure>
+      <figure class="fig tall"><img src="assets/fig7_flowchart_task4_cmd.png" alt="Task 4 flowchart" loading="lazy"><figcaption><b>Figure 7.</b> Flowchart of Task 4 — voice, app and automatic commands.</figcaption></figure>
+      <figure class="fig"><img src="assets/fig8_flowchart_task6_conn.jpg" alt="Task 6 flowchart" loading="lazy"><figcaption><b>Figure 8.</b> Flowchart of Task 6 — keeping the connection alive.</figcaption></figure>
+      <figure class="fig tall"><img src="assets/fig9_flowchart_task7_button.png" alt="Task 7 flowchart" loading="lazy"><figcaption><b>Figure 9.</b> Flowchart of Task 7 — the reset and reconnect button.</figcaption></figure>
+    </div>
+
+    <h3>3.6 Cloud communication</h3>
+    <p>Sending every reading immediately would exceed RainMaker rate limits, so the cloud task reports <strong>selectively</strong>: only when a value changes meaningfully (≥0.3&nbsp;°C, ≥2&nbsp;% humidity or ≥4&nbsp;% light) and at least 10&nbsp;s have passed. If nothing changes, a heartbeat still goes out every 5 minutes so the app never shows stale data.</p>
+    <p>When MQTT reconnects, a <em>resync</em> flag makes the cloud task resend lamp, fan and alarm states — so offline changes (a button press, the lamp switching on at dusk) are reflected correctly. Commands travel the other way: app, voice (Gemini) or schedule requests arrive in RainMaker's write callback, which converts them to a message, posts it to the command queue, and confirms the new value. <strong>Only Task 4 touches the hardware.</strong></p>
+
+    <h3>3.7 Push notifications</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Alert</th><th>Raised when</th><th>Cleared when</th><th>Example message</th></tr></thead>
+        <tbody>
+          <tr><td>High temperature</td><td>T ≥ Temp High (default 32&nbsp;°C)</td><td>T &lt; Temp High − 1&nbsp;°C</td><td>“Warning! High Temperature Detected: 40.0 °C”</td></tr>
+          <tr><td>High humidity</td><td>RH ≥ Humidity High (80&nbsp;%)</td><td>RH &lt; limit − 3&nbsp;%</td><td>“Warning! High Humidity Detected: 85% (mould risk)”</td></tr>
+          <tr><td>Heat stress</td><td>Heat index ≥ 31&nbsp;°C</td><td>Heat index &lt; 30&nbsp;°C</td><td>“Danger! Heat index 33.4 °C - heat stress risk”</td></tr>
+          <tr><td>Sensor fault</td><td>3 DHT11 failures in a row</td><td>First good reading</td><td>“Sensor fault! DHT11 not responding - check wiring”</td></tr>
+          <tr><td>OTA result</td><td>First boot after update, or failed update</td><td>—</td><td>“Firmware updated OTA: 1.0.0 -&gt; 1.0.1”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Early testing showed readings hovering near a limit generating repeated notifications. Each alert now has separate activation and deactivation levels with a gap between them, and repeats at most once every 10 minutes while the condition persists. Alerts go out through <code>esp_rmaker_raise_alert()</code>; if the cloud is down, the newest alert is held and sent on reconnect. The same event updates the Alert and Alert Count values, sounds the buzzer if armed, and logs to ESP Insights.</p>
+    <div class="callout warn"><b>Note on the threshold</b>The heat-stress threshold of 31&nbsp;°C is deliberately low so the alert triggers easily in the demo. A typical Malaysian room exceeds it often, so for everyday use it should be restored to ~41&nbsp;°C.</div>
+
+    <h3>3.8 Voice control</h3>
+    <p>Because the Lamp, Fan, Alarm and Room Temperature devices use standard RainMaker types, enabling the ESP RainMaker skill in Gemini (or the service in Google Home) and logging in was enough. A voice command reaches the board as a normal parameter change, passes through the same command queue as everything else, and the board answers with a double beep plus a short OLED message.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Voice command</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>“Gemini, turn on the lamp”</td><td>Lamp on at last brightness; Lamp Auto switches off (manual control taken).</td></tr>
+          <tr><td>“Hey Gemini, set the lamp to 40 percent”</td><td>Lamp on at 40&nbsp;% brightness.</td></tr>
+          <tr><td>“Gemini, set fan speed to 3”</td><td>Fan on at speed 3 (60&nbsp;% PWM).</td></tr>
+          <tr><td>“Gemini, what's the room temperature?”</td><td>Gemini reads out the current temperature.</td></tr>
+          <tr><td>“Hey Gemini, turn off the alarm”</td><td>Buzzer disarmed; push notifications still arrive.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Limitation found:</strong> Google Home shows the lamp, fan and alarm but not temperature or humidity — RainMaker maps its temperature-sensor type only to Gemini, and humidity is a custom parameter no assistant can access. Gemini is used for temperature; the app and OLED for humidity.</p>
+
+    <h3>3.9 OTA firmware update</h3>
+    <ol>
+      <li>Increment <code>PROJECT_VER</code> in <code>CMakeLists.txt</code> (e.g. 1.0.0 → 1.0.1) and build.</li>
+      <li>Upload <code>build/smartroom_guardian.bin</code> to the RainMaker dashboard and create an OTA job for the node.</li>
+      <li>The board receives the job over MQTT. Task 5 shows “OTA: downloading” on the OLED, raises the OTA flag (pausing cloud uploads) and beeps.</li>
+      <li>The new image is written to the spare slot and checked, then the board reboots. Rollback protection accepts it only after reconnecting to the cloud.</li>
+      <li>On first boot, Task 5 detects the stored version changed and sends “Firmware updated OTA: 1.0.0 -&gt; 1.0.1”.</li>
+      <li>In the video demonstration, the OTA update from 1.0.1 to 1.0.2 was performed.</li>
+    </ol>
+
+    <h3>3.10 ESP Insights dashboard</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Category</th><th>What shows up</th></tr></thead>
+        <tbody>
+          <tr><td>Built in</td><td>Free / minimum free memory, Wi-Fi signal strength, reboot reasons, error &amp; warning logs, crash backtraces.</td></tr>
+          <tr><td>Custom metrics</td><td><code>climate.temp</code>, <code>climate.hum</code>, <code>climate.hi</code>, <code>light.pct</code>, <code>light.lux</code>, <code>sensor.dht_err</code>, <code>alerts.count</code>.</td></tr>
+          <tr><td>Custom variables</td><td><code>state.net</code> (e.g. <code>wifi_up</code> / <code>cloud_down</code>), <code>state.ota</code>, <code>state.alert</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.11 Error handling</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Problem</th><th>How it is noticed</th><th>What the board does</th></tr></thead>
+        <tbody>
+          <tr><td>DHT11 timeout / bad checksum</td><td>Driver return code</td><td>Keeps last good value, counts the error, raises fault alert after 3 in a row.</td></tr>
+          <tr><td>OLED missing</td><td>I2C probe at boot</td><td>Carries on without a display.</td></tr>
+          <tr><td>Wi-Fi drops / router reboots</td><td>Wi-Fi disconnect event</td><td>Retries after 5, 10, 20, 40 up to 60&nbsp;s; shows status on OLED and Insights.</td></tr>
+          <tr><td>Power cut</td><td>Normal cold boot</td><td>Loads Wi-Fi details and saved lamp/fan settings from flash, reconnects.</td></tr>
+          <tr><td>Offline &gt; 15 minutes</td><td>Supervisor timer</td><td>Performs a clean restart.</td></tr>
+          <tr><td>MQTT connection lost</td><td>RainMaker disconnect event</td><td>Pauses uploads, holds alerts, resyncs everything on reconnect.</td></tr>
+          <tr><td>Bad OTA image</td><td>Image left in pending state</td><td>Bootloader rolls back and a failure alert is sent.</td></tr>
+          <tr><td>Too many commands at once</td><td>Command queue full</td><td>Rejects the request so the app shows an error rather than silently losing it.</td></tr>
+          <tr><td>Crash</td><td>Panic handler</td><td>Saves a core dump to flash; Insights uploads it on next boot.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULTS ===================== -->
+<section id="results">
+  <div class="wrap">
+    <div class="kicker">04 · Requirements &amp; Acceptance Tests</div>
+    <h2>Results</h2>
+    <p class="lead">Requirements were derived directly from the brief, and a repeatable test was written for each one.</p>
+
+    <h3>4.1 Requirements</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td>R1</td><td>Measure temperature and humidity with the DHT11, and ambient light with the LDR; derive %, lux and day/night.</td></tr>
+          <tr><td>R2</td><td>Show live status on the OLED.</td></tr>
+          <tr><td>R3</td><td>Publish sensor data and status to RainMaker so they appear in the app.</td></tr>
+          <tr><td>R4</td><td>Let the user control the lamp, fan and alarm remotely.</td></tr>
+          <tr><td>R5</td><td>Control the lamp from daylight and the fan from temperature automatically, with manual override.</td></tr>
+          <tr><td>R6</td><td>Send push notifications when limits are crossed, without repeated spam.</td></tr>
+          <tr><td>R7</td><td>Support voice control through Gemini.</td></tr>
+          <tr><td>R8</td><td>Accept firmware updates over the air through RainMaker.</td></tr>
+          <tr><td>R9</td><td>Report device health and custom data to the ESP Insights dashboard.</td></tr>
+          <tr><td>R10</td><td>Provide a physical button to reset and re-establish the Wi-Fi connection.</td></tr>
+          <tr><td>R11</td><td>Reconnect to Wi-Fi and the cloud automatically after power returns.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 Results with logs &amp; photos</h3>
+    <p>Every requirement passed its acceptance test. Evidence screenshots and photos are grouped per requirement below — click any image to enlarge.</p>
+
+    <h4>R1 — Sensor readings (temperature, humidity, light)</h4>
+    <div class="fig-wrap">
+      <figure class="fig"><img src="assets/r1_dht11.png" alt="R1 DHT11 sensor" loading="lazy"><figcaption><b>R1a.</b> DHT11 temperature &amp; humidity sensor.</figcaption></figure>
+      <figure class="fig"><img src="assets/r1_light.png" alt="R1 LDR light sensor" loading="lazy"><figcaption><b>R1b.</b> LDR ambient light sensor.</figcaption></figure>
+      <figure class="fig"><img src="assets/r1_sensor_log.png" alt="R1 sensor serial log" loading="lazy"><figcaption><b>R1c.</b> Serial log — DHT11 measurement.</figcaption></figure>
+    </div>
+
+    <h4>R2 — OLED live status</h4>
+    <div class="fig-wrap"><figure class="fig"><img src="assets/r2_oled_status.jpg" alt="R2 OLED status" loading="lazy"><figcaption><b>R2.</b> Live status on the OLED.</figcaption></figure></div>
+
+    <h4>R3 — Data visible in RainMaker app</h4>
+    <div class="fig-wrap"><figure class="fig"><img src="assets/r3_rainmaker_app.png" alt="R3 RainMaker app" loading="lazy"><figcaption><b>R3.</b> Sensor data and status published to RainMaker.</figcaption></figure></div>
+
+    <h4>R4 — Remote control of lamp, fan, alarm</h4>
+    <div class="fig-wrap">
+      <figure class="fig"><img src="assets/r4_remote_control.png" alt="R4 remote control" loading="lazy"><figcaption><b>R4a.</b> Controlling the lamp and alarm remotely.</figcaption></figure>
+      <figure class="fig"><img src="assets/r4_alarm.png" alt="R4 alarm" loading="lazy"><figcaption><b>R4b.</b> Alarm triggered remotely.</figcaption></figure>
+    </div>
+
+    <h4>R5 — Automatic lamp &amp; fan</h4>
+    <div class="fig-wrap"><figure class="fig"><img src="assets/r5_auto_lamp.png" alt="R5 auto lamp" loading="lazy"><figcaption><b>R5.</b> Auto lamp on, covering the LDR.</figcaption></figure></div>
+
+    <h4>R6 — Push notification</h4>
+    <div class="fig-wrap"><figure class="fig"><img src="assets/r6_push_notification.png" alt="R6 push notification" loading="lazy"><figcaption><b>R6.</b> Phone push notification screenshot.</figcaption></figure></div>
+
+    <h4>R7 — Voice control through Gemini</h4>
+    <div class="fig-wrap"><figure class="fig"><img src="assets/r7_voice_control.png" alt="R7 voice Gemini" loading="lazy"><figcaption><b>R7.</b> Voice control through Gemini.</figcaption></figure></div>
+
+    <h4>R8 — OTA firmware update</h4>
+    <div class="fig-wrap">
+      <figure class="fig"><img src="assets/r8_ota_oled.png" alt="R8 OTA on OLED" loading="lazy"><figcaption><b>R8a.</b> OLED showing OTA update progress.</figcaption></figure>
+      <figure class="fig"><img src="assets/r8_ota_log.png" alt="R8 OTA log" loading="lazy"><figcaption><b>R8b.</b> Serial log of the OTA update.</figcaption></figure>
+    </div>
+
+    <h4>R9 — ESP Insights dashboard</h4>
+    <div class="fig-wrap">
+      <figure class="fig"><img src="assets/r9_insights_1.jpg" alt="R9 insights panel 1" loading="lazy"><figcaption><b>R9a.</b> ESP Insights dashboard with device analytics.</figcaption></figure>
+      <figure class="fig"><img src="assets/r9_insights_2.png" alt="R9 insights panel 2" loading="lazy"><figcaption><b>R9b.</b> Custom metrics and variables.</figcaption></figure>
+    </div>
+
+    <h4>R10 — Physical reset / re-handshake button</h4>
+    <div class="fig-wrap"><figure class="fig"><img src="assets/r10_reset_button.png" alt="R10 reset button" loading="lazy"><figcaption><b>R10.</b> Physical reset / re-handshake button.</figcaption></figure></div>
+
+    <h4>R11 — Automatic Wi-Fi &amp; cloud recovery</h4>
+    <div class="fig-wrap">
+      <figure class="fig"><img src="assets/r11_recovery_1.png" alt="R11 recovery 1" loading="lazy"><figcaption><b>R11a.</b> Automatic recovery after power restoration.</figcaption></figure>
+      <figure class="fig"><img src="assets/r11_recovery_2.png" alt="R11 recovery 2" loading="lazy"><figcaption><b>R11b.</b> Reconnect and cloud re-handshake.</figcaption></figure>
+    </div>
+
+    <h3>Evidence log — reference serial output</h3>
+    <p>Typical normal-operation output; exact values vary between runs.</p>
+    <figure class="fig"><img src="assets/fig10_serial_log.png" alt="Serial log" loading="lazy"><figcaption><b>Figure 10.</b> Reference serial log.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== VIDEO ===================== -->
+<section id="video">
+  <div class="wrap">
+    <div class="kicker">05 · Demonstration</div>
+    <h2>Video demonstration</h2>
+    <p class="lead">A working-prototype walkthrough — features and functionality in action.</p>
+    <div class="video-embed">
+      <iframe src="https://www.youtube.com/embed/jmzzCh_VHQ4" title="SmartRoom Guardian demonstration"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CHALLENGES ===================== -->
+<section id="challenges">
+  <div class="wrap">
+    <div class="kicker">06 · Challenges &amp; Solutions</div>
+    <h2>What went wrong, and how it was fixed</h2>
+    <p class="lead">Not every part worked first try. The problems below shaped the final design.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Problem</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>Board kept rebooting with “Challenge Response is incompatible with self claiming”.</td><td>Self-claiming and challenge-response account linking are incompatible. Switched to assisted claiming, erased flash, and re-provisioned with the RainMaker app — connected reliably since.</td></tr>
+          <tr><td>A solder bridge on GPIO7 made the LOCAL button unusable.</td><td>Moved the button to GPIO21 (D6) instead of risking rework damage; updated the console config since that pin normally serves UART TX (console uses USB).</td></tr>
+          <tr><td>DHT11 needs microsecond timing while Wi-Fi interrupts keep firing.</td><td>20&nbsp;ms start pulse timed by <code>esp_timer</code> + semaphore (CPU free during it); only the 4.5&nbsp;ms data window runs in a critical section, with checksum verification.</td></tr>
+          <tr><td>DHT11 suddenly started timing out on every reading.</td><td>The sensor-fault alert flagged it immediately. A wire had worked loose on the breadboard; reseating it fixed it.</td></tr>
+          <tr><td>Supplied buzzer was active, not passive.</td><td>Added an option in <code>app_config.h</code> so one codebase supports both — PWM tone for passive, on/off for active.</td></tr>
+          <tr><td>GPIO2/8/9 decide how the ESP32-C3 boots.</td><td>Only signals that idle HIGH were assigned to those pins; the LDR moved to GPIO3 so a dark room can never alter boot mode.</td></tr>
+          <tr><td>Google Home wouldn't show temperature or humidity.</td><td>RainMaker maps its temperature-sensor type only to Gemini; humidity is custom. Use Gemini for temperature, app/OLED for humidity.</td></tr>
+          <tr><td>Readings near a limit caused a flood of notifications.</td><td>Each alert has a gap between on/off levels and a 10-minute repeat timer.</td></tr>
+          <tr><td>App, voice, buttons and automation could issue conflicting commands.</td><td>All feed one command queue; only Task 4 drives outputs. A manual command also disables that device's Auto mode.</td></tr>
+          <tr><td>After a power cut the router boots slower than the board.</td><td>The connectivity task retries with growing delays and restores saved lamp/fan settings automatically.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONCLUSION ===================== -->
+<section id="conclusion">
+  <div class="wrap">
+    <div class="kicker">07 · Conclusion</div>
+    <h2>Conclusion</h2>
+    <p>The project began with only a DHT11 and an LDR, and it was uncertain whether two basic sensors could support a complete IoT project — ultimately they proved sufficient. The ESP32-C3 now monitors the room, makes appropriate decisions about the lamp and fan, and keeps the user informed remotely.</p>
+    <p>The most significant achievement is the <strong>organisation of the firmware</strong>. Dividing the work into eight event-driven tasks made the system stable and predictable: the sensor keeps reading while Wi-Fi reconnects, a voice command is processed even while an alert is active, and an OTA update cannot interrupt any critical operation. Routing every actuator change through a single queue also eliminated an entire class of concurrency bugs by design.</p>
+
+    <div class="callout"><b>All mandatory features are operational</b>
+      <ul style="margin:6px 0 0;padding-left:20px">
+        <li>Monitoring and control through ESP RainMaker.</li>
+        <li>Push notifications with rate limiting to avoid repeated alerts.</li>
+        <li>Voice control through Gemini and Google Home.</li>
+        <li>OTA updates with rollback and a confirmation message.</li>
+        <li>ESP Insights dashboard with custom metrics.</li>
+        <li>A reset and reconnect button.</li>
+        <li>Automatic, nonblocking recovery from Wi-Fi drops and power cuts.</li>
+      </ul>
+    </div>
+
+    <p>The build also taught lessons beyond the labs: boot-time pin behaviour matters, cloud services change their defaults between versions, and a sensor-fault alert proved its worth the moment a wire first came loose.</p>
+
+    <h3>Future work</h3>
+    <ul>
+      <li>Replace the DHT11 with an SHT31 or BME280 for better accuracy and a pressure measurement.</li>
+      <li>Add a PIR sensor so the lamp and fan run only when the room is occupied.</li>
+      <li>Add a thermostat-type device so Google Home can also display room temperature.</li>
+      <li>Use deep sleep between readings for battery operation.</li>
+    </ul>
+
+    <h3>References</h3>
+    <ul style="font-size:.9rem">
+      <li>Espressif Systems, <em>ESP32-C3 Wireless Adventure: A Comprehensive Guide to IoT</em>, 2023.</li>
+      <li>Espressif Systems, <em>ESP-IDF Programming Guide (ESP32-C3)</em>.</li>
+      <li>Espressif Systems, <em>ESP RainMaker documentation</em>.</li>
+      <li>Espressif Systems, <em>ESP Insights documentation</em>.</li>
+      <li>FreeRTOS, <em>Mastering the FreeRTOS Real Time Kernel</em>.</li>
+      <li>Aosong, <em>DHT11 Humidity &amp; Temperature Sensor datasheet</em>.</li>
+      <li>NOAA National Weather Service, <em>The Heat Index Equation (Rothfusz regression)</em>.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>SmartRoom Guardian</b> — EGB 4143 Real-Time Embedded Systems · September 2026<br>
+      Brendon Lee Jian Hao (22007397) · Alan Koo Nge Xun (22007562)
+    </div>
+    <div>
+      <b>Links</b><br>
+<a href="https://github.com/AlanKNX/Embedded-Project" style="color:#7dd3fc">GitHub repository</a> ·
+<a href="https://alanknx.github.io/Embedded-Project/" style="color:#7dd3fc">Live report (GitHub Pages)</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+  // Mobile nav toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('nav');
+  menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Scroll-spy for the top nav
+  const links = Array.from(nav.querySelectorAll('a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  document.querySelectorAll('.fig').forEach(fig => {
+    fig.addEventListener('click', () => {
+      const img = fig.querySelector('img');
+      const cap = fig.querySelector('figcaption');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent : '';
+      lb.classList.add('open');
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
