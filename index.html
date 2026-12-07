@@ -277,7 +277,7 @@
         </div>
         <div class="rounded-2xl p-4 sm:p-5 bg-white/90 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Verification</div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">11 / 11 <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">Passed</span></div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">12 / 12 <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">Passed</span></div>
           <div class="text-xs text-slate-500 mt-1">All acceptance tests verified</div>
         </div>
         <div class="rounded-2xl p-4 sm:p-5 bg-white/90 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -1095,7 +1095,7 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
               <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">2×1.875 MB OTA + coredump</span>
             </a>
             <a href="https://github.com/BrnedonLee0128/smartroom-guardian/blob/main/README.md" target="_blank" rel="noopener" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
-              <span class="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">📦 managed_components/ · README.md</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">📄 README.md</span>
               <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">RainMaker &amp; 15-step plan</span>
             </a>
             <a href="https://github.com/BrnedonLee0128/smartroom-guardian/blob/main/main/app_main.c" target="_blank" rel="noopener" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
@@ -1124,7 +1124,6 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           <pre id="codeTree" class="hidden p-4 text-xs sm:text-sm font-mono bg-slate-950 text-slate-200 overflow-x-auto leading-relaxed">smartroom-guardian/
 |-- CMakeLists.txt          <span class="text-slate-500"># PROJECT_VER, RMAKER_PATH</span>
 |-- partitions.csv / sdkconfig.defaults
-|-- managed_components      <span class="text-slate-500"># RainMaker components</span>
 |-- README.md
 `-- main/
     |-- app_main.c          <span class="text-slate-500"># boot sequence</span>
@@ -1560,6 +1559,178 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           </div>
         </div>
       </div>
+
+      <!-- 3.12 Key Implementation Code -->
+      <div class="reveal space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">3.12 Key implementation code</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">Short excerpts from the repository showing how each required feature is implemented. The full source is on GitHub.</p>
+          </div>
+          <div class="inline-flex flex-wrap rounded-xl p-1 bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <button type="button" data-code-tab="code-0" class="code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white dark:bg-cyan-500 text-slate-900 dark:text-slate-950 shadow-sm">RTOS</button><button type="button" data-code-tab="code-1" class="code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Cloud</button><button type="button" data-code-tab="code-2" class="code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Push alerts</button><button type="button" data-code-tab="code-3" class="code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Voice</button><button type="button" data-code-tab="code-4" class="code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">OTA</button><button type="button" data-code-tab="code-5" class="code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Insights</button><button type="button" data-code-tab="code-6" class="code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Recovery</button>
+          </div>
+        </div>
+          <div id="code-0" class="code-tab-panel rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+              <span class="text-cyan-400">main/app_main.c · tasks/sensor_task.c</span>
+              <button type="button" data-copy-target="code-0-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+            </div>
+            <pre id="code-0-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">/* app_main.c - inter-task objects */
+g_sys_events = xEventGroupCreate();
+g_q_cmd      = xQueueCreate(12, sizeof(cmd_msg_t));
+g_q_cloud    = xQueueCreate(1,  sizeof(sensor_sample_t));   /* mailbox */
+g_q_notify   = xQueueCreate(1,  sizeof(sensor_sample_t));   /* mailbox */
+g_q_net      = xQueueCreate(10, sizeof(net_msg_t));
+g_q_btn      = xQueueCreate(16, sizeof(btn_evt_t));
+
+/* sensor_task.c - periodic work without vTaskDelay */
+static void period_cb(TimerHandle_t t) { xTaskNotifyGive(g_task_sensor); }
+
+for (;;) {
+    ulTaskNotifyTake(pdTRUE, portMAX_DELAY);   /* sleep until the timer fires */
+    /* ... read DHT11 + LDR, build sample s ... */
+    xQueueOverwrite(g_q_cloud,  &amp;s);           /* newest sample always wins */
+    xQueueOverwrite(g_q_notify, &amp;s);
+    cmd_msg_t m = { .id = CMD_SAMPLE, .src = SRC_AUTO };
+    m.v.s = s;
+    xQueueSend(g_q_cmd, &amp;m, 0);                /* drive automation in Task 4 */
+}</pre>
+          </div>
+          <div id="code-1" class="code-tab-panel hidden rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+              <span class="text-cyan-400">cloud/rmaker_app.c · tasks/cloud_task.c</span>
+              <button type="button" data-copy-target="code-1-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+            </div>
+            <pre id="code-1-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">/* write callback: runs in RainMaker&#x27;s task, never touches GPIO */
+static esp_err_t write_cb(const esp_rmaker_device_t *device,
+                          const esp_rmaker_param_t *param,
+                          const esp_rmaker_param_val_t val,
+                          void *priv, esp_rmaker_write_ctx_t *ctx)
+{
+    cmd_msg_t m = { .src = SRC_CLOUD };
+    if (device == s_dev_lamp &amp;&amp; !strcmp(esp_rmaker_param_get_name(param), &quot;Power&quot;)) {
+        m.id = CMD_LAMP_POWER;  m.v.b = val.val.b;
+    }
+    /* ... other devices / params ... */
+    xQueueSend(g_q_cmd, &amp;m, 0);                     /* hand over to Task 4 */
+    esp_rmaker_param_update_and_report(param, val); /* acknowledge to cloud */
+    return ESP_OK;
+}
+
+/* cloud_task.c - wait for MQTT, then report with a deadband */
+xEventGroupWaitBits(g_sys_events, EVT_MQTT_UP, pdFALSE, pdTRUE, portMAX_DELAY);
+if (xQueueReceive(g_q_cloud, &amp;s, pdMS_TO_TICKS(60000)) &amp;&amp;
+    (force || due_heartbeat || (due_min &amp;&amp; changed(&amp;s, &amp;last)))) {
+    rmaker_report_sample(&amp;s);
+}</pre>
+          </div>
+          <div id="code-2" class="code-tab-panel hidden rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+              <span class="text-cyan-400">tasks/notify_task.c</span>
+              <button type="button" data-copy-target="code-2-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+            </div>
+            <pre id="code-2-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">/* raise once, then remind at most every 10 min; clear with hysteresis */
+if (s.temp_c &gt;= st.temp_high_c) {
+    snprintf(push, sizeof(push),
+             &quot;Warning! High Temperature Detected: %.1f\u00B0C&quot;, s.temp_c);
+    alert_raise(AL_TEMP, push, brief);
+} else if (s.temp_c &lt; st.temp_high_c - TEMP_HYST_C) {
+    alert_clear(AL_TEMP, &quot;Temperature back to normal&quot;);
+}
+
+static void deliver(const char *msg)
+{
+    if (mqtt_up() &amp;&amp; esp_rmaker_raise_alert(msg) == ESP_OK) {
+        s_have_pending = false;                 /* sent to every linked phone */
+    } else {
+        strlcpy(s_pending, msg, sizeof(s_pending));
+        s_have_pending = true;                  /* resend after reconnect */
+    }
+}</pre>
+          </div>
+          <div id="code-3" class="code-tab-panel hidden rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+              <span class="text-cyan-400">cloud/rmaker_app.c</span>
+              <button type="button" data-copy-target="code-3-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+            </div>
+            <pre id="code-3-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">/* Standard device types are what Alexa / Google understand */
+s_dev_lamp = esp_rmaker_lightbulb_device_create(&quot;Lamp&quot;, NULL, false);
+esp_rmaker_device_add_param(s_dev_lamp,
+    esp_rmaker_brightness_param_create(ESP_RMAKER_DEF_BRIGHTNESS_NAME, 70));
+
+s_dev_fan = esp_rmaker_fan_device_create(&quot;Fan&quot;, NULL, false);
+esp_rmaker_device_add_param(s_dev_fan,
+    esp_rmaker_speed_param_create(ESP_RMAKER_DEF_SPEED_NAME, 3));
+
+s_dev_alarm = esp_rmaker_switch_device_create(&quot;Alarm&quot;, NULL, true);
+s_dev_temp  = esp_rmaker_temp_sensor_device_create(&quot;Room Temperature&quot;, NULL, 0.0f);
+
+/* A voice command arrives as a normal param write -&gt; write_cb -&gt; g_q_cmd */</pre>
+          </div>
+          <div id="code-4" class="code-tab-panel hidden rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+              <span class="text-cyan-400">cloud/rmaker_app.c · tasks/ota_task.c</span>
+              <button type="button" data-copy-target="code-4-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+            </div>
+            <pre id="code-4-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">esp_rmaker_ota_enable_default();      /* OTA over MQTT, HTTPS download, rollback */
+
+/* ota_task.c - RMAKER_OTA_EVENT handler only queues the event */
+static void ota_event_handler(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    ota_msg_t m = { .event_id = id };
+    xQueueSend(g_q_ota, &amp;m, 0);
+}
+
+switch (m.event_id) {
+case RMAKER_OTA_EVENT_STARTING:
+    xEventGroupSetBits(g_sys_events, EVT_OTA_ACTIVE);  /* cloud task pauses */
+    app_state_set_ota_msg(&quot;OTA: starting&quot;);
+    break;
+case RMAKER_OTA_EVENT_FAILED:
+    xEventGroupClearBits(g_sys_events, EVT_OTA_ACTIVE);
+    rmaker_push_alert(&quot;OTA update failed - device still running previous firmware&quot;);
+    break;
+}</pre>
+          </div>
+          <div id="code-5" class="code-tab-panel hidden rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+              <span class="text-cyan-400">cloud/insights_app.c</span>
+              <button type="button" data-copy-target="code-5-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+            </div>
+            <pre id="code-5-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">app_insights_enable();                 /* uses RainMaker MQTT credentials */
+
+esp_diag_metrics_register(&quot;Climate&quot;, &quot;temp&quot;, &quot;Temperature (C)&quot;,
+                          &quot;climate.temp&quot;, ESP_DIAG_DATA_TYPE_FLOAT);
+esp_diag_variable_register(&quot;App&quot;, &quot;net&quot;, &quot;Network state&quot;,
+                           &quot;state.net&quot;, ESP_DIAG_DATA_TYPE_STR);
+
+/* every sample */
+esp_diag_metrics_add_float(&quot;temp&quot;,   s-&gt;temp_c);
+esp_diag_metrics_add_float(&quot;lightp&quot;, s-&gt;light_pct);
+esp_diag_metrics_add_uint (&quot;dhterr&quot;, s-&gt;dht_err_total);</pre>
+          </div>
+          <div id="code-6" class="code-tab-panel hidden rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+              <span class="text-cyan-400">tasks/conn_task.c</span>
+              <button type="button" data-copy-target="code-6-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+            </div>
+            <pre id="code-6-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">/* event handler: set bits + post message, never block */
+if (id == WIFI_EVENT_STA_DISCONNECTED) {
+    xEventGroupClearBits(g_sys_events, EVT_WIFI_UP | EVT_IP_UP | EVT_MQTT_UP);
+    post(NET_EVT_WIFI_DOWN, reason);
+}
+
+/* conn task: exponential backoff with a one-shot software timer */
+case NET_EVT_BACKOFF_TICK:
+    if (bits &amp; EVT_IP_UP) break;                    /* already recovered */
+    if (offline &gt; NET_OFFLINE_RESTART_S) esp_restart();
+    esp_wifi_connect();
+    backoff_s = MIN(backoff_s * 2, NET_BACKOFF_MAX_S); /* 5,10,20,40,60 s */
+    xTimerChangePeriod(s_backoff_tmr, pdMS_TO_TICKS(backoff_s * 1000), 0);
+    break;</pre>
+          </div>
+      </div>
     </div>
   </section>
 
@@ -1575,18 +1746,19 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           </p>
         </div>
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold text-sm">
-          <span>✓</span> 11 / 11 Requirements Verified &amp; Passed
+          <span>✓</span> 12 / 12 Requirements Verified &amp; Passed
         </div>
       </div>
 
       <!-- Filter Chips & Expand/Collapse Controls -->
       <div class="reveal flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2" id="reqFilters">
-          <button type="button" data-filter="all" class="req-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500 text-slate-950 transition">All (11)</button>
+          <button type="button" data-filter="all" class="req-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500 text-slate-950 transition">All (12)</button>
           <button type="button" data-filter="sensors" class="req-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition">Sensors &amp; Display</button>
           <button type="button" data-filter="cloud" class="req-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition">Cloud &amp; Control</button>
           <button type="button" data-filter="ota" class="req-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition">OTA &amp; Insights</button>
           <button type="button" data-filter="resilience" class="req-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition">Resilience</button>
+          <button type="button" data-filter="rtos" class="req-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition">RTOS</button>
         </div>
         <div class="flex gap-2">
           <button id="expandAllReq" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500 transition">Expand All</button>
@@ -1594,7 +1766,7 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
         </div>
       </div>
 
-      <!-- Acceptance Test Matrix (R1 - R11) -->
+      <!-- Acceptance Test Matrix (R1 - R12) -->
       <div class="reveal space-y-3" id="reqAccordion">
         <!-- R1 -->
         <details open data-cat="sensors" class="req-card group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
@@ -1780,11 +1952,11 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           </summary>
           <div class="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-4">
             <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-              <img src="assets/r10_reset_button.png" alt="R10 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r10_rehandshake_oled.png';" />
+              <img src="assets/r10_reset_button.png" alt="R10 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r10_reset_button.png';" />
               <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>R10a.</strong> OLED showing “Re-handshake...” after a short NET press.</figcaption>
             </figure>
             <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-              <img src="assets/fig10_serial_log.png" alt="R10 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r10_rehandshake_log.png';" />
+              <img src="assets/fig10_serial_log.png" alt="R10 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/fig10_serial_log.png';" />
               <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>R10b.</strong> Serial log of the re-handshake and MQTT reconnect.</figcaption>
             </figure>
           </div>
@@ -1801,13 +1973,39 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           </summary>
           <div class="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-4">
             <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-              <img src="assets/r11_recovery_2.png" alt="R11 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r11_power_recovery_log.png';" />
+              <img src="assets/r11_recovery_2.png" alt="R11 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r11_recovery_2.png';" />
               <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>R11a.</strong> Serial log: cold boot, Wi-Fi retry, “RainMaker MQTT connected”.</figcaption>
             </figure>
             <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-              <img src="assets/r11_recovery_1.png" alt="R11 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r11_state_restored.png';" />
+              <img src="assets/r11_recovery_1.png" alt="R11 evidence" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r11_recovery_1.png';" />
               <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>R11b.</strong> Lamp and fan state restored after power returns.</figcaption>
             </figure>
+          </div>
+        </details>
+
+        <!-- R12 -->
+        <details data-cat="rtos" class="req-card group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono font-bold text-xs">R12</span>
+              <span class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">Run the firmware as event-driven FreeRTOS tasks with no blocking delays.</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0">PASS</span>
+          </summary>
+          <div class="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <p class="text-sm text-slate-600 dark:text-slate-300">Verified by code review and on the running board: all eight tasks block on an RTOS object, and no task uses <code class="font-mono text-xs">vTaskDelay()</code>. Sensing, the OLED and the buttons kept working while the router was switched off (see R11).</p>
+            <pre class="rounded-xl p-4 bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto border border-slate-800">$ grep -rn "vTaskDelay" firmware/main
+(no matches)
+
+Task      Prio  Blocks on
+button     7    xQueueReceive(g_q_btn)          &lt;- GPIO ISR
+cmd        6    xQueueReceive(g_q_cmd)          &lt;- app / voice / buttons / auto
+sensor     5    ulTaskNotifyTake()              &lt;- software timer
+conn       5    xQueueReceive(g_q_net)          &lt;- Wi-Fi / IP / MQTT events
+notify     4    xQueueReceive(g_q_notify)       &lt;- mailbox (newest sample)
+cloud      4    xEventGroupWaitBits(MQTT_UP) + xQueueReceive(g_q_cloud)
+ota        3    xQueueReceive(g_q_ota)          &lt;- RMAKER_OTA_EVENT
+display    2    ulTaskNotifyTake(1 s)</pre>
           </div>
         </details>
       </div>
@@ -2876,12 +3074,14 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
         { tag: 'conn', line: 'I (2921) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0' },
         { tag: 'conn', line: 'I (3032) wifi:connected with Energising, aid 1, channel 11, BW20, rssi: -70' },
         { tag: 'conn', line: 'I (4108) app_network: Connected with IP Address: 10.64.90.6' },
-        { tag: 'conn', line: 'I (4109) conn: network up — Enabling Command-Response Module' },
+        { tag: 'conn', line: 'I (6541) conn: network up' },
+        { tag: 'conn', line: 'I (6541) esp_rmaker_cmd_resp: Enabling Command-Response Module.' },
+        { tag: 'conn', line: 'I (9979) conn: RainMaker MQTT connected' },
         { tag: 'sensor', line: 'I (345494) sensor: #70 T=23.8C H=58% HI=23.8C L=20% (656mV, ~2 lux) Comfortable Night' },
         { tag: 'esp_rmaker_param', line: 'I (350501) esp_rmaker_param: Reporting params: {"Climate Monitor":{"Humidity":58.40000}}' },
         { tag: 'esp_rmaker_param', line: 'I (350504) esp_rmaker_param: Reporting params: {"Climate Monitor":{"Light":17}}' },
         { tag: 'esp_rmaker_param', line: 'I (350507) esp_rmaker_param: Reporting params: {"Climate Monitor":{"Lux":2}}' },
-        { tag: 'cmd', line: 'I (1275507) cmd: [auto] Auto: Lamp ON (Brightness: 48%)' },
+        { tag: 'cmd', line: 'I (1275507) cmd: [auto] Auto: Lamp ON' },
         { tag: 'esp_rmaker_param', line: 'I (1340926) esp_rmaker_param: Found 1 params in write request for Lamp' },
         { tag: 'cmd', line: 'I (1340934) cmd: [cloud/voice] Lamp ON' },
         { tag: 'cmd', line: 'I (1342802) cmd: [cloud/voice] Lamp OFF' },
@@ -2921,6 +3121,19 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
       });
       serialSearchInput.addEventListener('input', renderSerialLogs);
       renderSerialLogs();
+
+      /* ---------- 15. Key Code Tabs ---------- */
+      document.querySelectorAll('.code-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.code-tab-btn').forEach(b => {
+            const active = b === btn;
+            b.className = 'code-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' + (active
+              ? 'bg-white dark:bg-cyan-500 text-slate-900 dark:text-slate-950 shadow-sm'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white');
+          });
+          document.querySelectorAll('.code-tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== btn.dataset.codeTab));
+        });
+      });
     })();
   </script>
 
