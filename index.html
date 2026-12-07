@@ -694,14 +694,212 @@
             </figcaption>
           </figure>
         </div>
+
+        <!-- High-Impact Fix: Hardware Schematic Clarification Callout -->
+        <div class="rounded-2xl p-4 sm:p-5 border-l-4 border-cyan-500 bg-cyan-500/10 dark:bg-cyan-950/30 border border-cyan-500/20 text-sm text-slate-700 dark:text-slate-200">
+          <div class="flex items-center gap-2 font-bold text-cyan-800 dark:text-cyan-300 mb-1">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Schematic Clarification — Active Buzzer Driver Stage (GPIO10)</span>
+          </div>
+          <p class="leading-relaxed">
+            While <strong class="text-slate-900 dark:text-white">Figure 2</strong> labels <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-900">GPIO10</code> as <em>"direct drive"</em> for schematic simplicity, the actual breadboard implementation drives the <strong class="font-mono text-xs">25–30&nbsp;mA</strong> active buzzer through an <strong class="text-slate-900 dark:text-white">S8050 NPN transistor</strong> with a <strong class="font-mono text-xs">1&nbsp;kΩ</strong> base resistor (<strong class="font-mono text-xs">2.6&nbsp;mA</strong> GPIO base current), aligning with Sections 2.3, 2.4, and Table 5.
+          </p>
+        </div>
       </div>
 
-      <!-- 2.3 Pin Assignment -->
-      <div class="reveal space-y-4">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-white">2.3 Pin assignment</h3>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-4xl">
-          Pin selection on the ESP32-C3 needs care because <strong class="text-slate-900 dark:text-white">GPIO2, GPIO8 and GPIO9 are strapping pins</strong>, sampled at reset to choose boot mode. Only signals that idle <em>HIGH</em> were connected to these pins, guaranteeing a normal boot.
-        </p>
+      <!-- 2.3 Interactive Seeed XIAO ESP32-C3 Pinout Explorer & Table -->
+      <div class="reveal space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">2.3 Interactive Pinout Explorer &amp; Assignment</h3>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1 max-w-4xl">
+              Pin selection on the ESP32-C3 needs care because <strong class="text-slate-900 dark:text-white">GPIO2, GPIO8 and GPIO9 are strapping pins</strong>, sampled at reset to choose boot mode. Only signals that idle <em>HIGH</em> were connected to these pins, guaranteeing a normal boot.
+            </p>
+          </div>
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="pinFilterPills">
+            <button type="button" data-pin-cat="all" class="pin-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500 text-slate-950 transition">All Pins</button>
+            <button type="button" data-pin-cat="strapping" class="pin-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-500 transition">Strapping (GPIO2/8/9)</button>
+            <button type="button" data-pin-cat="input" class="pin-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition">Inputs</button>
+            <button type="button" data-pin-cat="output" class="pin-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition">Outputs</button>
+            <button type="button" data-pin-cat="rework" class="pin-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-rose-500 transition">Reworked (GPIO7→21)</button>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Board + Live Inspector -->
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- SVG Diagram -->
+          <div class="lg:col-span-6 rounded-2xl p-4 sm:p-5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
+              <span>SEEED XIAO ESP32-C3 (TOP VIEW)</span>
+              <span class="text-cyan-600 dark:text-cyan-400">Click any pin</span>
+            </div>
+            <svg id="xiaoBoardSvg" viewBox="0 0 540 370" class="w-full h-auto select-none" role="img" aria-label="Interactive Seeed XIAO ESP32-C3 Pinout Diagram">
+              <!-- USB-C Receptacle -->
+              <rect x="225" y="8" width="90" height="32" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+              <text x="270" y="28" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">USB-C</text>
+
+              <!-- Main PCB Body -->
+              <rect x="175" y="34" width="190" height="320" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2.5" />
+
+              <!-- RF Shield Can -->
+              <rect x="202" y="62" width="136" height="150" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+              <text x="270" y="128" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">XIAO ESP32-C3</text>
+              <text x="270" y="146" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">RISC-V · Wi-Fi + BLE</text>
+              <text x="270" y="164" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">4MB Flash · Native USB</text>
+
+              <!-- BOOT & RESET Tactile Buttons -->
+              <rect x="212" y="236" width="44" height="34" rx="5" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+              <circle cx="234" cy="253" r="8" fill="#94a3b8" />
+              <text x="234" y="283" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">BOOT</text>
+
+              <rect x="284" y="236" width="44" height="34" rx="5" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+              <circle cx="306" cy="253" r="8" fill="#94a3b8" />
+              <text x="306" y="283" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">RESET</text>
+
+              <!-- U.FL Antenna Connector -->
+              <circle cx="270" cy="322" r="13" fill="#475569" stroke="#cbd5e1" stroke-width="1.5" />
+              <circle cx="270" cy="322" r="5" fill="#f59e0b" />
+              <text x="270" y="346" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8">U.FL ANT</text>
+
+              <!-- LEFT HEADER PINS (D0..D6) -->
+              <!-- Pin 1: D0 / GPIO2 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio2" data-cats="strapping input output">
+                <rect x="8" y="54" width="164" height="32" rx="7" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" class="pin-badge" />
+                <text x="90" y="74" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D0·GPIO2 DHT11</text>
+                <circle cx="187" cy="70" r="7" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5" class="pin-pad" />
+              </g>
+
+              <!-- Pin 2: D1 / GPIO3 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio3" data-cats="input">
+                <rect x="8" y="96" width="164" height="32" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5" class="pin-badge" />
+                <text x="90" y="116" text-anchor="middle" fill="#a5f3fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D1·GPIO3 LDR ADC1</text>
+                <circle cx="187" cy="112" r="7" fill="#06b6d4" stroke="#cffafe" stroke-width="1.5" class="pin-pad" />
+              </g>
+
+              <!-- Pin 3: D2 / GPIO4 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio4" data-cats="output">
+                <rect x="8" y="138" width="164" height="32" rx="7" fill="#1e293b" stroke="#10b981" stroke-width="1.5" class="pin-badge" />
+                <text x="90" y="158" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D2·GPIO4 Lamp PWM</text>
+                <circle cx="187" cy="154" r="7" fill="#10b981" stroke="#d1fae5" stroke-width="1.5" class="pin-pad" />
+              </g>
+
+              <!-- Pin 4: D3 / GPIO5 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio5" data-cats="output">
+                <rect x="8" y="180" width="164" height="32" rx="7" fill="#1e293b" stroke="#10b981" stroke-width="1.5" class="pin-badge" />
+                <text x="90" y="200" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D3·GPIO5 Fan PWM</text>
+                <circle cx="187" cy="196" r="7" fill="#10b981" stroke="#d1fae5" stroke-width="1.5" class="pin-pad" />
+              </g>
+
+              <!-- Pin 5: D4 / GPIO6 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio6" data-cats="input">
+                <rect x="8" y="222" width="164" height="32" rx="7" fill="#1e293b" stroke="#818cf8" stroke-width="1.5" class="pin-badge" />
+                <text x="90" y="242" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D4·GPIO6 NET Btn</text>
+                <circle cx="187" cy="238" r="7" fill="#818cf8" stroke="#e0e7ff" stroke-width="1.5" class="pin-pad" />
+              </g>
+
+              <!-- Pin 6: D5 / GPIO7 (NC - Solder Bridge) -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio7" data-cats="rework">
+                <rect x="8" y="264" width="164" height="32" rx="7" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 2" class="pin-badge" />
+                <text x="90" y="284" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">D5·GPIO7 NC(Bridge)</text>
+                <circle cx="187" cy="280" r="7" fill="#f43f5e" stroke="#ffe4e6" stroke-width="1.5" class="pin-pad" />
+              </g>
+
+              <!-- Pin 7: D6 / GPIO21 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio21" data-cats="input rework">
+                <rect x="8" y="306" width="164" height="32" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" class="pin-badge" />
+                <text x="90" y="326" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D6·GPIO21 LOCAL</text>
+                <circle cx="187" cy="322" r="7" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5" class="pin-pad" />
+              </g>
+
+              <!-- RIGHT HEADER PINS (5V..D7) -->
+              <!-- Pin 14: 5V -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="pwr5v" data-cats="power">
+                <circle cx="353" cy="70" r="7" fill="#ef4444" stroke="#fee2e2" stroke-width="1.5" class="pin-pad" />
+                <rect x="368" y="54" width="164" height="32" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1.5" class="pin-badge" />
+                <text x="450" y="74" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">5V USB VBUS (NC)</text>
+              </g>
+
+              <!-- Pin 13: GND -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="pwrgnd" data-cats="power">
+                <circle cx="353" cy="112" r="7" fill="#94a3b8" stroke="#f1f5f9" stroke-width="1.5" class="pin-pad" />
+                <rect x="368" y="96" width="164" height="32" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1.5" class="pin-badge" />
+                <text x="450" y="116" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">GND Common Ground</text>
+              </g>
+
+              <!-- Pin 12: 3V3 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="pwr3v3" data-cats="power">
+                <circle cx="353" cy="154" r="7" fill="#f97316" stroke="#ffedd5" stroke-width="1.5" class="pin-pad" />
+                <rect x="368" y="138" width="164" height="32" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1.5" class="pin-badge" />
+                <text x="450" y="158" text-anchor="middle" fill="#fed7aa" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">3V3 Regulated Rail</text>
+              </g>
+
+              <!-- Pin 11: D10 / GPIO10 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio10" data-cats="output">
+                <circle cx="353" cy="196" r="7" fill="#f43f5e" stroke="#ffe4e6" stroke-width="1.5" class="pin-pad" />
+                <rect x="368" y="180" width="164" height="32" rx="7" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5" class="pin-badge" />
+                <text x="450" y="200" text-anchor="middle" fill="#fecdd3" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D10·GPIO10 Buzzer</text>
+              </g>
+
+              <!-- Pin 10: D9 / GPIO9 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio9" data-cats="strapping output">
+                <circle cx="353" cy="238" r="7" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5" class="pin-pad" />
+                <rect x="368" y="222" width="164" height="32" rx="7" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" class="pin-badge" />
+                <text x="450" y="242" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D9·GPIO9 OLED SCL</text>
+              </g>
+
+              <!-- Pin 9: D8 / GPIO8 -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio8" data-cats="strapping output">
+                <circle cx="353" cy="280" r="7" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5" class="pin-pad" />
+                <rect x="368" y="264" width="164" height="32" rx="7" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" class="pin-badge" />
+                <text x="450" y="284" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D8·GPIO8 OLED SDA</text>
+              </g>
+
+              <!-- Pin 8: D7 / GPIO20 (NC) -->
+              <g class="xiao-pin cursor-pointer" data-pin-id="gpio20" data-cats="power">
+                <circle cx="353" cy="322" r="7" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5" class="pin-pad" />
+                <rect x="368" y="306" width="164" height="32" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1.5" class="pin-badge" />
+                <text x="450" y="326" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">D7·GPIO20 UART RX</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live Pin Inspector Card -->
+          <div class="lg:col-span-6 rounded-2xl p-6 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Live Pin Inspector</div>
+                  <h4 id="pinInspTitle" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">DHT11 DATA</h4>
+                </div>
+                <span id="pinInspBadge" class="px-3 py-1 rounded-lg font-mono text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">D0 · GPIO2</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                  <div class="text-[11px] uppercase font-bold text-slate-500">Peripheral / Config</div>
+                  <div id="pinInspPeriph" class="font-mono font-semibold text-slate-900 dark:text-slate-100 mt-0.5">GPIO open-drain + 10 kΩ pull-up</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                  <div class="text-[11px] uppercase font-bold text-slate-500">Boot Strapping Safety</div>
+                  <div id="pinInspBoot" class="font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">Safe — idles HIGH via 10 kΩ</div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Engineering &amp; Rework Notes</div>
+                <p id="pinInspNotes" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  GPIO2 is an ESP32-C3 strapping pin sampled at reset. Because the DHT11 data line has a 10&nbsp;kΩ pull-up resistor to 3.3&nbsp;V, it reliably idles HIGH during reset and never triggers download mode.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300">
+              <strong class="text-slate-900 dark:text-white">Tip:</strong> Click any pin on the board diagram above or any row in the assignment table below to sync details.
+            </div>
+          </div>
+        </div>
+
         <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
           <table class="w-full text-left border-collapse text-sm min-w-[700px]">
             <thead>
@@ -713,64 +911,64 @@
                 <th class="py-3.5 px-4 font-bold">Notes</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <tbody id="pinTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr data-pin-row="gpio2" data-cats="strapping input output" class="pin-row cursor-pointer bg-cyan-500/10 hover:bg-cyan-500/15 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">DHT11 DATA</td>
                 <td class="py-3 px-4 font-mono">D0</td>
                 <td class="py-3 px-4 font-mono">2</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">STRAPPING PIN</span> <span class="text-xs text-slate-500 ml-1">GPIO open-drain</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Strapping pin; the 10&nbsp;kΩ pull-up keeps it HIGH during reset.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio3" data-cats="input" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">LDR divider</td>
                 <td class="py-3 px-4 font-mono">D1</td>
                 <td class="py-3 px-4 font-mono">3</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">ADC1</span> <span class="text-xs text-slate-500 ml-1">ADC1_CH3, 12&nbsp;dB</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">ADC1 keeps working while Wi-Fi is on (ADC2 does not).</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio4" data-cats="output" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Lamp LED</td>
                 <td class="py-3 px-4 font-mono">D2</td>
                 <td class="py-3 px-4 font-mono">4</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PWM / LEDC</span> <span class="text-xs text-slate-500 ml-1">CH0, 5&nbsp;kHz, 10-bit</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Brightness uses a gamma curve for even appearance.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio5" data-cats="output" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Fan LED / MOSFET</td>
                 <td class="py-3 px-4 font-mono">D3</td>
                 <td class="py-3 px-4 font-mono">5</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PWM / LEDC</span> <span class="text-xs text-slate-500 ml-1">CH1</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Speed 1–5 maps to 20–100&nbsp;% duty.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio6" data-cats="input" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">NET button</td>
                 <td class="py-3 px-4 font-mono">D4</td>
                 <td class="py-3 px-4 font-mono">6</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">GPIO ISR</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Internal pull-up, active LOW.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio21" data-cats="input rework" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">LOCAL button</td>
                 <td class="py-3 px-4 font-mono">D6</td>
                 <td class="py-3 px-4 font-mono">21</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">GPIO ISR</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Internal pull-up, active LOW. Moved from GPIO7 after a solder bridge (§6).</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio8" data-cats="strapping output" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">OLED SDA</td>
                 <td class="py-3 px-4 font-mono">D8</td>
                 <td class="py-3 px-4 font-mono">8</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-purple-500/15 text-purple-700 dark:text-purple-300">I2C0</span> <span class="text-xs text-slate-500 ml-1">400&nbsp;kHz</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Strapping pin; I2C pull-ups keep it HIGH.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio9" data-cats="strapping output" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">OLED SCL</td>
                 <td class="py-3 px-4 font-mono">D9</td>
                 <td class="py-3 px-4 font-mono">9</td>
                 <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-purple-500/15 text-purple-700 dark:text-purple-300">I2C0</span></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Shared with BOOT button, also HIGH at rest.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-pin-row="gpio10" data-cats="output" class="pin-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Buzzer</td>
                 <td class="py-3 px-4 font-mono">D10</td>
                 <td class="py-3 px-4 font-mono">10</td>
@@ -838,68 +1036,68 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
             <div>
               <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 dark:text-slate-300">DHT11 while measuring</span><span class="font-mono font-semibold text-slate-900 dark:text-white">~1 mA</span></div>
               <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width: 2%"></div></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-            <strong class="text-slate-900 dark:text-white">Total average:</strong> Under 150&nbsp;mA — well inside a standard 500&nbsp;mA USB port.
-          </div>
-        </div>
-      </div>
-
-      <!-- 2.5 List of Components -->
-      <div class="reveal space-y-4">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-white">2.5 List of components</h3>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
-          <table class="w-full text-left border-collapse text-sm min-w-[560px]">
-            <thead>
-              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-cyan-300 text-xs uppercase tracking-wider">
-                <th class="py-3.5 px-4 font-bold w-16">Qty</th>
-                <th class="py-3.5 px-4 font-bold">Component</th>
-                <th class="py-3.5 px-4 font-bold">Role</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">1</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Seeed XIAO ESP32C3</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Microcontroller, Wi-Fi, Bluetooth for setup</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">1</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">DHT11 module</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Temperature and humidity</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">1</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">GL5528 LDR + 10 kΩ</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Ambient light</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">1</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">SSD1306 0.91″ I2C OLED</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Local status display</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">2</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">5 mm LED + 220 Ω</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Lamp and fan indicators (PWM)</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">1</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Active buzzer + S8050 NPN + 1 kΩ</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Audible alerts and feedback</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">2</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Tactile push buttons</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">NET (reset/reconnect) and LOCAL (lamp/mute)</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono font-bold">1</td><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">10 kΩ resistor</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Pull-up for DHT11 data</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== 03 · FIRMWARE DEVELOPMENT ===================== -->
-  <section id="firmware" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-      <div class="reveal">
-        <div class="text-xs font-bold uppercase tracking-[0.16em] text-cyan-600 dark:text-cyan-400">03 · Firmware Development</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-2">Firmware</h2>
-        <p class="text-slate-600 dark:text-slate-400 mt-3 max-w-3xl text-base sm:text-lg">
-          Written in C on ESP-IDF v6.1 — no Arduino code — organised as eight event-driven FreeRTOS tasks.
-        </p>
-      </div>
-
-      <!-- 3.1 Tools & Code Organisation -->
+      <!-- 3.1 Clickable GitHub Source Tree Explorer -->
       <div class="reveal grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-4">
           <h3 class="text-xl font-bold text-slate-900 dark:text-white">3.1 Tools &amp; code organisation</h3>
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             ESP RainMaker and ESP Insights come from Espressif's component registry; provisioning and Insights helpers come from the <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">esp-rainmaker</code> examples. A custom partition table provides two 1.875&nbsp;MB OTA slots, a crash-dump partition (for Insights crash reports) and a small area for the cloud certificate.
           </p>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Click any module or folder in the repository explorer to inspect the source code directly on GitHub.
+          </p>
         </div>
-        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
-          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-            <span>smartroom-guardian/</span>
-            <button type="button" data-copy-target="codeTree" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-400 transition">Copy</button>
+
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-xs font-mono">
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="font-bold text-cyan-700 dark:text-cyan-400 hover:underline flex items-center gap-1.5">
+              <span>AlanKNX / Embedded-Project</span>
+              <span>↗</span>
+            </a>
+            <div class="flex items-center gap-2">
+              <button id="toggleRawTreeBtn" type="button" class="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500 transition">Raw ASCII</button>
+              <button type="button" data-copy-target="codeTree" class="copy-btn px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-cyan-500 transition">Copy</button>
+            </div>
           </div>
-          <pre id="codeTree" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">smartroom-guardian/
+
+          <!-- Interactive Clickable File Tree -->
+          <div id="interactiveFileTree" class="p-4 divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm font-mono">
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">📄 CMakeLists.txt</span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">PROJECT_VER, RMAKER_PATH</span>
+            </a>
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">📄 partitions.csv / sdkconfig.defaults</span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">2×1.875 MB OTA + coredump</span>
+            </a>
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">📦 managed_components/ · README.md</span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">RainMaker &amp; 15-step plan</span>
+            </a>
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-cyan-700 dark:text-cyan-300 group-hover:underline">📂 main/app_main.c</span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">Boot sequence &amp; init</span>
+            </a>
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-cyan-700 dark:text-cyan-300 group-hover:underline">📂 main/app_config.h · app_types.h · app_state.c/.h</span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">Pins, IPC handles &amp; mutex state</span>
+            </a>
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-emerald-700 dark:text-emerald-300 group-hover:underline">📂 main/drivers/ <span class="font-normal text-xs opacity-80">(dht11, ldr, ssd1306, buzzer, actuators)</span></span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Hardware abstraction</span>
+            </a>
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-amber-700 dark:text-amber-300 group-hover:underline">📂 main/cloud/ <span class="font-normal text-xs opacity-80">(rmaker_app, insights_app)</span></span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">Node model &amp; Insights</span>
+            </a>
+            <a href="https://github.com/AlanKNX/Embedded-Project" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition group">
+              <span class="font-semibold text-indigo-700 dark:text-indigo-300 group-hover:underline">📂 main/tasks/ <span class="font-normal text-xs opacity-80">(sensor, cloud, notify, cmd, ota, conn, button, display)</span></span>
+              <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">8 FreeRTOS tasks</span>
+            </a>
+          </div>
+
+          <!-- Raw ASCII Tree (toggled) -->
+          <pre id="codeTree" class="hidden p-4 text-xs sm:text-sm font-mono bg-slate-950 text-slate-200 overflow-x-auto leading-relaxed">smartroom-guardian/
 |-- CMakeLists.txt          <span class="text-slate-500"># PROJECT_VER, RMAKER_PATH</span>
 |-- partitions.csv / sdkconfig.defaults
 |-- managed_components      <span class="text-slate-500"># RainMaker components</span>
@@ -922,47 +1120,47 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           The boot order follows Espressif's RainMaker examples: storage, shared state, drivers and the network stack initialise first, then the RainMaker model, then the application tasks — only then does the board attempt to connect. Wi-Fi credentials and last lamp/fan settings live in flash, so the board resumes its previous state after a power cut.
         </p>
         <figure class="fig cursor-zoom-in rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white shadow-sm">
-          <img src="assets/fig3_boot_sequence.jpg" alt="Boot sequence" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
-            onerror="this.onerror=null;this.src='https://placehold.co/960x480/0f172a/22d3ee?text=assets/fig3_boot_sequence.jpg';" />
-          <figcaption class="px-5 py-3 text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between">
-            <span><strong class="text-slate-900 dark:text-white">Figure 3.</strong> Boot sequence and power-cut recovery.</span>
-            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-medium">Click to zoom</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- 3.3 RainMaker Device Model -->
-      <div class="reveal space-y-4">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-white">3.3 RainMaker device model</h3>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
-          <table class="w-full text-left border-collapse text-sm min-w-[680px]">
-            <thead>
-              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-cyan-300 text-xs uppercase tracking-wider">
-                <th class="py-3.5 px-4 font-bold">Device (type)</th>
-                <th class="py-3.5 px-4 font-bold">Parameters</th>
-                <th class="py-3.5 px-4 font-bold">Access</th>
-                <th class="py-3.5 px-4 font-bold">Voice assistant</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Room Temperature <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400">temp-sensor</code></td><td class="py-3 px-4">Temperature</td><td class="py-3 px-4">Read</td><td class="py-3 px-4 italic text-slate-600 dark:text-slate-400">“what's the room temperature”</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Lamp <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400">light</code></td><td class="py-3 px-4">Power, Brightness, Auto</td><td class="py-3 px-4">Read/write, saved</td><td class="py-3 px-4 italic text-slate-600 dark:text-slate-400">“turn on the lamp”, “set lamp to 40%”</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Fan <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400">fan</code></td><td class="py-3 px-4">Power, Speed (0–5), Auto</td><td class="py-3 px-4">Read/write, saved</td><td class="py-3 px-4 italic text-slate-600 dark:text-slate-400">“turn on the fan”, “set fan speed to 3”</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Alarm <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400">switch</code></td><td class="py-3 px-4">Power (buzzer armed)</td><td class="py-3 px-4">Read/write, saved</td><td class="py-3 px-4 italic text-slate-600 dark:text-slate-400">“turn off the alarm”</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Climate Monitor <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400">other</code></td><td class="py-3 px-4">Humidity, Heat Index, Light, Lux, Comfort, Daylight, Alert, Alert Count, RSSI, Uptime, Firmware, Status</td><td class="py-3 px-4">Read</td><td class="py-3 px-4 text-slate-400">—</td></tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Climate Monitor <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400">other</code></td><td class="py-3 px-4">Temp High, Humidity High, Dark Level, Fan On Temp, Interval (sliders)</td><td class="py-3 px-4">Read/write, saved</td><td class="py-3 px-4 text-slate-400">—</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 3.4 RTOS Design -->
+      <!-- 3.4 Interactive 8-Task FreeRTOS Visualizer -->
       <div class="reveal space-y-6">
         <div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white">3.4 RTOS design</h3>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">3.4 Interactive 8-Task FreeRTOS Visualizer</h3>
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-4xl">
-            Eight tasks run concurrently, each blocked until a relevant event occurs — a timer expiry, an arriving message, or an event-flag change. <strong class="text-slate-900 dark:text-white">No task uses a polling loop with <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">vTaskDelay()</code>.</strong>
+            Eight tasks run concurrently, each blocked until a relevant event occurs — a timer expiry, an arriving message, or an event-flag change. <strong class="text-slate-900 dark:text-white">No task uses a polling loop with <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">vTaskDelay()</code>.</strong> Select any task below to trace its priority, blocking primitive, and inter-task communication objects.
           </p>
+        </div>
+
+        <!-- Interactive Task Selector & Inspector -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Select FreeRTOS Task (Ordered by Priority 7 → 2)</span>
+            <button id="rtosClearBtn" type="button" class="text-xs font-mono text-slate-500 hover:text-cyan-500 transition">Reset Highlight</button>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="rtosTaskPills">
+            <button type="button" data-task-id="t7" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-rose-500/40 bg-rose-500/15 text-rose-700 dark:text-rose-300 transition">T7 button · P7</button>
+            <button type="button" data-task-id="t4" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-amber-500 transition">T4 cmd/voice · P6</button>
+            <button type="button" data-task-id="t1" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-cyan-500 transition">T1 sensor · P5</button>
+            <button type="button" data-task-id="t6" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-cyan-500 transition">T6 conn · P5</button>
+            <button type="button" data-task-id="t2" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-500 transition">T2 cloud · P4</button>
+            <button type="button" data-task-id="t3" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-500 transition">T3 notify · P4</button>
+            <button type="button" data-task-id="t5" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition">T5 ota · P3</button>
+            <button type="button" data-task-id="t8" class="rtos-task-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400 transition">T8 display · P2</button>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div class="md:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Blocking Trigger</div>
+              <div id="rtosInspTrigger" class="font-mono text-xs sm:text-sm font-bold text-cyan-700 dark:text-cyan-300 mt-1">xQueueReceive(g_q_btn, 200 ms)</div>
+            </div>
+            <div class="md:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Connected IPC Objects</div>
+              <div id="rtosInspIpc" class="font-mono text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 mt-1">g_q_btn, g_q_cmd, g_q_net</div>
+            </div>
+            <div class="md:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Priority Rationale</div>
+              <div id="rtosInspReason" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1">Highest priority (7) so a physical reset/reconnect press is never ignored; runs only microseconds per edge.</div>
+            </div>
+          </div>
         </div>
 
         <figure class="fig cursor-zoom-in rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white shadow-sm">
@@ -987,56 +1185,56 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t1" class="rtos-task-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-mono">1</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">sensor</td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">P5</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-cyan-500 rounded-full" style="width:71%"></div></div></div></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Notification from the periodic software timer</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Reads DHT11 + LDR, computes heat index / comfort / day-night, hands the sample to other tasks.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t2" class="rtos-task-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-mono">2</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">cloud</td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300">P4</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-teal-500 rounded-full" style="width:57%"></div></div></div></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">The “cloud up” flag, then newest sample (60&nbsp;s heartbeat timeout)</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Decides when a reading is worth sending, reports it, refreshes the cloud after reconnect.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t3" class="rtos-task-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-mono">3</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">notify</td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300">P4</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-teal-500 rounded-full" style="width:57%"></div></div></div></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">The newest sample</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Checks limits, sends push alerts, sounds the buzzer, holds alerts while offline.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t4" class="rtos-task-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-mono">4</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">cmd <span class="font-sans font-normal text-xs text-slate-500">(voice)</span></td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">P6</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-amber-500 rounded-full" style="width:86%"></div></div></div></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">The command queue</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">The only task allowed to change lamp/fan/alarm; handles app, voice, button, schedule and automatic commands.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t5" class="rtos-task-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-mono">5</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">ota</td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P3</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-indigo-500 rounded-full" style="width:43%"></div></div></div></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">OTA events from RainMaker</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Shows OTA progress, pauses uploads during updates, announces the new version.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t6" class="rtos-task-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-mono">6</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">conn</td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">P5</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-cyan-500 rounded-full" style="width:71%"></div></div></div></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Wi-Fi, IP and MQTT events</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Retries the connection with growing delays, handles the reconnect button, restarts after 15&nbsp;min offline.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t7" class="rtos-task-row cursor-pointer bg-rose-500/10 hover:bg-rose-500/15 transition">
                 <td class="py-3 px-4 font-mono">7</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">button</td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">P7</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-rose-500 rounded-full" style="width:100%"></div></div></div></td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Button edges from the interrupt (200&nbsp;ms timeout while held)</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Debounces buttons, distinguishes short / 3&nbsp;s / 10&nbsp;s presses.</td>
               </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <tr data-rtos-row="t8" class="rtos-task-row cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-3 px-4 font-mono">8</td>
                 <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">display</td>
                 <td class="py-3 px-4"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300">P2</span><div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800"><div class="h-full bg-slate-500 rounded-full" style="width:28%"></div></div></div></td>
@@ -1080,15 +1278,15 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
                   <th class="py-3.5 px-4 font-bold">Why this choice</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_cloud</td><td class="py-3 px-4">Queue of 1 (mailbox)</td><td class="py-3 px-4">sensor → cloud</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Newest sample wins; nothing piles up while offline.</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_notify</td><td class="py-3 px-4">Queue of 1 (mailbox)</td><td class="py-3 px-4">sensor → notify</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Alerts are always judged on fresh data.</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_cmd</td><td class="py-3 px-4">Queue of 12</td><td class="py-3 px-4">RainMaker callback, buttons, sensor → cmd</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Every actuator change on one line, so they never clash.</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_net</td><td class="py-3 px-4">Queue of 10</td><td class="py-3 px-4">event handlers, button, timer → conn</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Keeps event handlers short and nonblocking.</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_ota</td><td class="py-3 px-4">Queue of 6</td><td class="py-3 px-4">OTA event handler → ota</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Separates app code from RainMaker's OTA internals.</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_btn</td><td class="py-3 px-4">Queue of 16</td><td class="py-3 px-4">GPIO interrupt → button</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Moves button logic out of the interrupt.</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_sys_events</td><td class="py-3 px-4">Event group</td><td class="py-3 px-4">handlers and ota → cloud, notify, display</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Wi-Fi, IP, MQTT, OTA, resync and setup flags.</td></tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">app_state mutex</td><td class="py-3 px-4">Mutex</td><td class="py-3 px-4">all tasks</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Everyone reads a consistent snapshot.</td></tr>
+              <tbody id="ipcTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr data-ipc="g_q_cloud" class="ipc-row hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_cloud</td><td class="py-3 px-4">Queue of 1 (mailbox)</td><td class="py-3 px-4">sensor → cloud</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Newest sample wins; nothing piles up while offline.</td></tr>
+                <tr data-ipc="g_q_notify" class="ipc-row hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_notify</td><td class="py-3 px-4">Queue of 1 (mailbox)</td><td class="py-3 px-4">sensor → notify</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Alerts are always judged on fresh data.</td></tr>
+                <tr data-ipc="g_q_cmd" class="ipc-row bg-emerald-500/10 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_cmd</td><td class="py-3 px-4">Queue of 12</td><td class="py-3 px-4">RainMaker callback, buttons, sensor → cmd</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Every actuator change on one line, so they never clash.</td></tr>
+                <tr data-ipc="g_q_net" class="ipc-row bg-emerald-500/10 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_net</td><td class="py-3 px-4">Queue of 10</td><td class="py-3 px-4">event handlers, button, timer → conn</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Keeps event handlers short and nonblocking.</td></tr>
+                <tr data-ipc="g_q_ota" class="ipc-row hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_ota</td><td class="py-3 px-4">Queue of 6</td><td class="py-3 px-4">OTA event handler → ota</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Separates app code from RainMaker's OTA internals.</td></tr>
+                <tr data-ipc="g_q_btn" class="ipc-row bg-emerald-500/10 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_q_btn</td><td class="py-3 px-4">Queue of 16</td><td class="py-3 px-4">GPIO interrupt → button</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Moves button logic out of the interrupt.</td></tr>
+                <tr data-ipc="g_sys_events" class="ipc-row hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">g_sys_events</td><td class="py-3 px-4">Event group</td><td class="py-3 px-4">handlers and ota → cloud, notify, display</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Wi-Fi, IP, MQTT, OTA, resync and setup flags.</td></tr>
+                <tr data-ipc="app_state_mutex" class="ipc-row hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"><td class="py-3 px-4 font-mono text-cyan-700 dark:text-cyan-300">app_state mutex</td><td class="py-3 px-4">Mutex</td><td class="py-3 px-4">all tasks</td><td class="py-3 px-4 text-slate-600 dark:text-slate-300">Everyone reads a consistent snapshot.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1513,47 +1711,43 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
 
         <!-- R10 -->
         <details data-cat="resilience" class="req-card group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-            <div class="flex items-center gap-3">
-              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono font-bold text-xs">R10</span>
-              <span class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">Provide a physical button to reset and re-establish the Wi-Fi connection.</span>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0">PASS</span>
-          </summary>
-          <div class="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800">
-            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 max-w-md">
-              <img src="assets/r10_reset_button.png" alt="R10 reset button" loading="lazy" class="w-full h-56 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r10_reset_button.png';" />
-              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>R10.</strong> Physical reset / re-handshake button.</figcaption>
-            </figure>
-          </div>
-        </details>
+      <!-- Reference Serial Log & Filterable Serial Monitor Terminal -->
+      <div class="reveal space-y-5 pt-4">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Evidence log — reference serial output</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Typical normal-operation output; exact values vary between runs. Filter live ESP-IDF serial logs by tag or inspect Figure 10 below.</p>
+        </div>
 
-        <!-- R11 -->
-        <details data-cat="resilience" class="req-card group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-            <div class="flex items-center gap-3">
-              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono font-bold text-xs">R11</span>
-              <span class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">Reconnect to Wi-Fi and the cloud automatically after power returns.</span>
+        <!-- Interactive Serial Monitor Terminal -->
+        <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-900 border-b border-slate-800">
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="ml-1.5 font-bold text-cyan-400">idf.py monitor</span>
+              <span class="text-slate-500 hidden sm:inline">· 115200 baud · USB Serial/JTAG</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0">PASS</span>
-          </summary>
-          <div class="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-4">
-            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-              <img src="assets/r11_recovery_1.png" alt="R11 recovery 1" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r11_recovery_1.png';" />
-              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>R11a.</strong> Automatic recovery after power restoration.</figcaption>
-            </figure>
-            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-              <img src="assets/r11_recovery_2.png" alt="R11 recovery 2" loading="lazy" class="w-full h-52 object-contain p-1 bg-white" onerror="this.onerror=null;this.src='https://placehold.co/480x320/0f172a/22d3ee?text=assets/r11_recovery_2.png';" />
-              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>R11b.</strong> Reconnect and cloud re-handshake.</figcaption>
-            </figure>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="serialSearchInput" type="text" placeholder="Search logs..." class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 w-36 sm:w-44" />
+              <button type="button" data-copy-target="serialTerminalOut" class="copy-btn px-3 py-1 rounded-lg bg-cyan-500 text-slate-950 font-mono text-xs font-bold hover:brightness-110 transition">Copy Logs</button>
+            </div>
           </div>
-        </details>
-      </div>
 
-      <!-- Reference Serial Log -->
-      <div class="reveal space-y-3 pt-4">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Evidence log — reference serial output</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400">Typical normal-operation output; exact values vary between runs.</p>
+          <!-- Tag Filter Pills -->
+          <div class="flex flex-wrap gap-1.5 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80" id="serialTagPills">
+            <button type="button" data-log-tag="all" class="log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-cyan-500 text-slate-950 transition">All</button>
+            <button type="button" data-log-tag="sensor" class="log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-cyan-300 transition">sensor</button>
+            <button type="button" data-log-tag="cmd" class="log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-cyan-300 transition">cmd</button>
+            <button type="button" data-log-tag="esp_rmaker_param" class="log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-cyan-300 transition">rmaker_param</button>
+            <button type="button" data-log-tag="esp_rmaker_ota" class="log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-cyan-300 transition">ota</button>
+            <button type="button" data-log-tag="button" class="log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-cyan-300 transition">button</button>
+            <button type="button" data-log-tag="conn" class="log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-cyan-300 transition">conn/wifi</button>
+          </div>
+
+          <pre id="serialTerminalOut" class="p-4 text-xs font-mono leading-relaxed overflow-x-auto max-h-72 text-slate-300"></pre>
+        </div>
+
         <figure class="fig cursor-zoom-in rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white shadow-sm">
           <img src="assets/fig10_serial_log.png" alt="Serial log" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
             onerror="this.onerror=null;this.src='https://placehold.co/960x440/0f172a/22d3ee?text=assets/fig10_serial_log.png';" />
@@ -1572,17 +1766,21 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-2">Video demonstration</h2>
           <p class="text-slate-600 dark:text-slate-400 mt-2 text-base">A working-prototype walkthrough — features and functionality in action.</p>
         </div>
-        <a href="https://www.youtube.com/watch?v=jmzzCh_VHQ4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-semibold hover:bg-rose-500 transition shadow-sm">
-          Open on YouTube ↗
+        <a href="https://youtu.be/jmzzCh_VHQ4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-semibold hover:bg-rose-500 transition shadow-sm">
+          <span>Watch Direct Link (youtu.be/jmzzCh_VHQ4)</span>
+          <span>↗</span>
         </a>
       </div>
 
       <div class="reveal rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-2xl">
-        <div class="flex items-center gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span class="ml-2 truncate">youtube.com/watch?v=jmzzCh_VHQ4</span>
+        <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+          <div class="flex items-center gap-2 truncate">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 truncate">https://youtu.be/jmzzCh_VHQ4</span>
+          </div>
+          <a href="https://youtu.be/jmzzCh_VHQ4" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline shrink-0">Direct URL ↗</a>
         </div>
         <div class="relative w-full aspect-video bg-black">
           <iframe class="absolute inset-0 w-full h-full border-0"
@@ -2148,6 +2346,298 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
       });
 
       updateSimulator();
+
+      /* ---------- 11. Interactive Seeed XIAO ESP32-C3 Pinout Explorer ---------- */
+      const pinData = {
+        gpio2: {
+          title: 'DHT11 DATA',
+          badge: 'D0 · GPIO2 (Strapping)',
+          periph: 'GPIO open-drain + 10 kΩ pull-up',
+          boot: 'Safe — idles HIGH via 10 kΩ',
+          notes: 'GPIO2 is an ESP32-C3 strapping pin sampled at reset. Because the DHT11 data line has a 10 kΩ pull-up resistor to 3.3 V, it reliably idles HIGH during reset and never triggers download mode.'
+        },
+        gpio3: {
+          title: 'LDR Light Divider',
+          badge: 'D1 · GPIO3 (ADC1_CH3)',
+          periph: 'ADC1_CH3, 12 dB attenuation, 16x oversampling',
+          boot: 'Non-strapping — safe in dark or bright rooms',
+          notes: 'Moved to GPIO3 (ADC1) so a dark room never pulls a strapping pin LOW at boot, and because ADC1 remains operational while Wi-Fi is active (unlike ADC2).'
+        },
+        gpio4: {
+          title: 'Lamp LED (PWM)',
+          badge: 'D2 · GPIO4',
+          periph: 'LEDC Channel 0 · 5 kHz · 10-bit PWM',
+          boot: 'Standard GPIO — safe',
+          notes: 'Drives the yellow Lamp LED through a 220 Ω current-limiting resistor (~5.9 mA). Uses a gamma curve so brightness changes appear linear to the human eye.'
+        },
+        gpio5: {
+          title: 'Fan LED / MOSFET (PWM)',
+          badge: 'D3 · GPIO5',
+          periph: 'LEDC Channel 1 · 5 kHz · 10-bit PWM',
+          boot: 'Standard GPIO — safe',
+          notes: 'Maps Fan Speed levels 1 through 5 linearly to 20%–100% PWM duty cycle.'
+        },
+        gpio6: {
+          title: 'NET Button (Reset / Re-handshake)',
+          badge: 'D4 · GPIO6',
+          periph: 'GPIO Interrupt (any edge), internal pull-up',
+          boot: 'Standard GPIO — safe',
+          notes: 'Active-LOW tactile switch with ISR timestamping and 30 ms debounce in Task 7: short press (<3 s) triggers Wi-Fi re-handshake, 3–10 s erases Wi-Fi credentials, ≥10 s performs factory reset.'
+        },
+        gpio7: {
+          title: 'D5 / GPIO7 — Unconnected (Solder Bridge)',
+          badge: 'D5 · GPIO7 (NC)',
+          periph: 'Unused due to hardware solder bridge',
+          boot: 'Left unconnected',
+          notes: 'Originally assigned to the LOCAL button, a solder bridge on GPIO7 made the pin unusable. Rather than risking rework damage, LOCAL was relocated to D6 (GPIO21).'
+        },
+        gpio21: {
+          title: 'LOCAL Button (Lamp / Mute)',
+          badge: 'D6 · GPIO21 (Reworked)',
+          periph: 'GPIO Interrupt, internal pull-up (active LOW)',
+          boot: 'Standard GPIO — UART TX disabled in sdkconfig',
+          notes: 'Relocated from GPIO7 after a solder bridge (§6). GPIO21 normally serves as UART0 TX, which is free here because the ESP-IDF console runs over native USB Serial/JTAG.'
+        },
+        gpio8: {
+          title: 'OLED SDA (I2C Data)',
+          badge: 'D8 · GPIO8 (Strapping)',
+          periph: 'I2C0 Master · 400 kHz · 0x3C',
+          boot: 'Safe — external I2C pull-ups idle HIGH',
+          notes: 'GPIO8 is an ESP32-C3 strapping pin that must be HIGH at reset for normal SPI boot. The SSD1306 module’s I2C pull-up resistors keep SDA firmly HIGH at power-on.'
+        },
+        gpio9: {
+          title: 'OLED SCL (I2C Clock)',
+          badge: 'D9 · GPIO9 (Strapping / BOOT)',
+          periph: 'I2C0 Master · 400 kHz',
+          boot: 'Safe — shared with BOOT button, idles HIGH',
+          notes: 'GPIO9 is shared with the on-board BOOT button and pulled HIGH at rest, making it completely safe for I2C SCL.'
+        },
+        gpio10: {
+          title: 'Active Buzzer (NPN Driver)',
+          badge: 'D10 · GPIO10',
+          periph: 'GPIO Digital Out → 1 kΩ → S8050 NPN',
+          boot: 'Standard GPIO — safe',
+          notes: 'The active buzzer draws 25–30 mA (exceeding safe GPIO limits), so GPIO10 drives an S8050 NPN transistor base via a 1 kΩ resistor (~2.6 mA base current).'
+        },
+        pwr5v: {
+          title: '5V USB VBUS',
+          badge: 'Power Pin · 5V (NC)',
+          periph: '5V Supply from USB Type-C',
+          boot: 'Power rail',
+          notes: 'Not connected to breadboard peripherals; all sensors and logic run off the regulated 3.3 V rail.'
+        },
+        pwrgnd: {
+          title: 'Common Ground (GND)',
+          badge: 'Power Pin · GND',
+          periph: 'Shared ground reference',
+          boot: 'Ground reference',
+          notes: 'Common ground shared across the XIAO ESP32-C3, DHT11, LDR divider, OLED, LEDs, pushbuttons, and S8050 emitter.'
+        },
+        pwr3v3: {
+          title: '3.3V Regulated Rail (VCC)',
+          badge: 'Power Pin · 3V3',
+          periph: '3.3 V LDO Output (<150 mA avg load)',
+          boot: 'Power rail',
+          notes: 'Powers the DHT11, LDR voltage divider, SSD1306 OLED, and active buzzer collector load. Total average draw stays under 150 mA.'
+        },
+        gpio20: {
+          title: 'D7 / GPIO20 — Unused',
+          badge: 'D7 · GPIO20 (NC)',
+          periph: 'Default UART0 RX (unused)',
+          boot: 'Unconnected',
+          notes: 'Left unconnected; console logging uses native USB Serial/JTAG.'
+        }
+      };
+
+      function selectPin(pinId) {
+        const info = pinData[pinId];
+        if (!info) return;
+        document.getElementById('pinInspTitle').textContent = info.title;
+        document.getElementById('pinInspBadge').textContent = info.badge;
+        document.getElementById('pinInspPeriph').textContent = info.periph;
+        document.getElementById('pinInspBoot').textContent = info.boot;
+        document.getElementById('pinInspNotes').textContent = info.notes;
+
+        document.querySelectorAll('.xiao-pin').forEach(g => {
+          const active = g.dataset.pinId === pinId;
+          const badge = g.querySelector('.pin-badge');
+          if (badge) badge.setAttribute('fill', active ? '#0e7490' : '#1e293b');
+        });
+        document.querySelectorAll('.pin-row').forEach(row => {
+          const active = row.dataset.pinRow === pinId;
+          row.classList.toggle('bg-cyan-500/15', active);
+        });
+      }
+
+      document.querySelectorAll('.xiao-pin').forEach(g => {
+        g.addEventListener('click', () => selectPin(g.dataset.pinId));
+      });
+      document.querySelectorAll('.pin-row').forEach(row => {
+        row.addEventListener('click', () => selectPin(row.dataset.pinRow));
+      });
+
+      document.querySelectorAll('.pin-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.pinCat;
+          document.querySelectorAll('.pin-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'pin-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500 text-slate-950 transition'
+              : 'pin-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition';
+          });
+          document.querySelectorAll('.xiao-pin').forEach(g => {
+            const cats = (g.dataset.cats || '').split(' ');
+            const match = cat === 'all' || cats.includes(cat);
+            g.style.opacity = match ? '1' : '0.22';
+          });
+          document.querySelectorAll('.pin-row').forEach(row => {
+            const cats = (row.dataset.cats || '').split(' ');
+            const match = cat === 'all' || cats.includes(cat);
+            row.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      /* ---------- 12. Clickable GitHub Source Tree Toggle ---------- */
+      const toggleRawTreeBtn = document.getElementById('toggleRawTreeBtn');
+      const interactiveFileTree = document.getElementById('interactiveFileTree');
+      const codeTree = document.getElementById('codeTree');
+      toggleRawTreeBtn.addEventListener('click', () => {
+        const showingRaw = !codeTree.classList.contains('hidden');
+        codeTree.classList.toggle('hidden', showingRaw);
+        interactiveFileTree.classList.toggle('hidden', !showingRaw);
+        toggleRawTreeBtn.textContent = showingRaw ? 'Raw ASCII' : 'Interactive Tree';
+      });
+
+      /* ---------- 13. Interactive 8-Task FreeRTOS Visualizer ---------- */
+      const rtosData = {
+        t7: {
+          trigger: 'xQueueReceive(g_q_btn, 200 ms timeout while held)',
+          ipcs: ['g_q_btn', 'g_q_cmd', 'g_q_net'],
+          reason: 'Highest priority (7) so a physical reset or re-handshake press is never ignored; runs only microseconds per edge.'
+        },
+        t4: {
+          trigger: 'xQueueReceive(g_q_cmd, portMAX_DELAY)',
+          ipcs: ['g_q_cmd', 'app_state_mutex'],
+          reason: 'Priority 6 ensures voice (Gemini), app, or button commands actuate the lamp/fan/alarm immediately with a single hardware owner.'
+        },
+        t1: {
+          trigger: 'ulTaskNotifyTake() from periodic software timer',
+          ipcs: ['g_q_cloud', 'g_q_notify', 'g_q_cmd', 'app_state_mutex'],
+          reason: 'Priority 5 keeps DHT11 + 16x ADC sampling periodic and responsive without blocking network tasks.'
+        },
+        t6: {
+          trigger: 'xQueueReceive(g_q_net, portMAX_DELAY)',
+          ipcs: ['g_q_net', 'g_sys_events', 'app_state_mutex'],
+          reason: 'Priority 5 drives non-blocking exponential Wi-Fi backoff (5 s → 60 s) and triggers clean restart if offline >15 min.'
+        },
+        t2: {
+          trigger: 'xEventGroupWaitBits(MQTT_UP) + xQueueReceive(g_q_cloud, 60 s)',
+          ipcs: ['g_q_cloud', 'g_sys_events', 'app_state_mutex'],
+          reason: 'Priority 4 reports significant deltas (≥0.3°C, ≥2% RH, ≥4% light) or 5-min heartbeats while waiting on network I/O.'
+        },
+        t3: {
+          trigger: 'xQueueReceive(g_q_notify, portMAX_DELAY)',
+          ipcs: ['g_q_notify', 'g_sys_events', 'app_state_mutex'],
+          reason: 'Priority 4 evaluates hysteresis thresholds, raises RainMaker push alerts, and queues offline alerts until MQTT reconnects.'
+        },
+        t5: {
+          trigger: 'xQueueReceive(g_q_ota, portMAX_DELAY)',
+          ipcs: ['g_q_ota', 'g_sys_events', 'app_state_mutex'],
+          reason: 'Priority 3 coordinates RainMaker OTA progress on the OLED, pauses telemetry uploads during download, and verifies post-reboot version.'
+        },
+        t8: {
+          trigger: 'ulTaskNotifyTake(1000 ms max timeout)',
+          ipcs: ['g_sys_events', 'app_state_mutex'],
+          reason: 'Lowest priority (2) redraws the 128×32 SSD1306 OLED from a thread-safe mutex snapshot using leftover CPU cycles.'
+        }
+      };
+
+      function selectRtosTask(taskId) {
+        const info = rtosData[taskId];
+        if (!info) return;
+        document.getElementById('rtosInspTrigger').textContent = info.trigger;
+        document.getElementById('rtosInspIpc').textContent = info.ipcs.join(', ');
+        document.getElementById('rtosInspReason').textContent = info.reason;
+
+        document.querySelectorAll('.rtos-task-btn').forEach(btn => {
+          const active = btn.dataset.taskId === taskId;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-cyan-400', active);
+        });
+        document.querySelectorAll('.rtos-task-row').forEach(row => {
+          const active = row.dataset.rtosRow === taskId;
+          row.classList.toggle('bg-cyan-500/15', active);
+        });
+        document.querySelectorAll('.ipc-row').forEach(row => {
+          const active = info.ipcs.includes(row.dataset.ipc);
+          row.classList.toggle('bg-emerald-500/15', active);
+        });
+      }
+
+      document.querySelectorAll('.rtos-task-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectRtosTask(btn.dataset.taskId));
+      });
+      document.querySelectorAll('.rtos-task-row').forEach(row => {
+        row.addEventListener('click', () => selectRtosTask(row.dataset.rtosRow));
+      });
+      document.getElementById('rtosClearBtn').addEventListener('click', () => {
+        document.querySelectorAll('.rtos-task-btn').forEach(b => b.classList.remove('ring-2', 'ring-cyan-400'));
+        document.querySelectorAll('.rtos-task-row').forEach(r => r.classList.remove('bg-cyan-500/15'));
+        document.querySelectorAll('.ipc-row').forEach(r => r.classList.remove('bg-emerald-500/15'));
+      });
+      selectRtosTask('t7');
+
+      /* ---------- 14. Filterable & Copyable Serial Monitor Terminal ---------- */
+      const serialLogs = [
+        { tag: 'conn', line: 'I (2921) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0' },
+        { tag: 'conn', line: 'I (3032) wifi:connected with Energising, aid 1, channel 11, BW20, rssi: -70' },
+        { tag: 'conn', line: 'I (4108) app_network: Connected with IP Address: 10.64.90.6' },
+        { tag: 'conn', line: 'I (4109) conn: network up — Enabling Command-Response Module' },
+        { tag: 'sensor', line: 'I (345494) sensor: #70 T=23.8C H=58% HI=23.8C L=20% (656mV, ~2 lux) Comfortable Night' },
+        { tag: 'esp_rmaker_param', line: 'I (350501) esp_rmaker_param: Reporting params: {"Climate Monitor":{"Humidity":58.40000}}' },
+        { tag: 'esp_rmaker_param', line: 'I (350504) esp_rmaker_param: Reporting params: {"Climate Monitor":{"Light":17}}' },
+        { tag: 'esp_rmaker_param', line: 'I (350507) esp_rmaker_param: Reporting params: {"Climate Monitor":{"Lux":2}}' },
+        { tag: 'cmd', line: 'I (1275507) cmd: [auto] Auto: Lamp ON (Brightness: 48%)' },
+        { tag: 'esp_rmaker_param', line: 'I (1340926) esp_rmaker_param: Found 1 params in write request for Lamp' },
+        { tag: 'cmd', line: 'I (1340934) cmd: [cloud/voice] Lamp ON' },
+        { tag: 'cmd', line: 'I (1342802) cmd: [cloud/voice] Lamp OFF' },
+        { tag: 'button', line: 'I (6802299) button: NET short press -> re-handshake' },
+        { tag: 'conn', line: 'W (6802299) conn: user re-handshake requested' },
+        { tag: 'esp_rmaker_ota', line: 'I (119094) esp_rmaker_ota: Reporting in-progress: Rebooting into new firmware (after 1 HTTPS attempt)' },
+        { tag: 'esp_rmaker_ota', line: 'I (119099) esp_rmaker_ota: HTTPS OTA upgrade successful. Rebooting in 10 seconds...' }
+      ];
+
+      let activeLogTag = 'all';
+      const serialTerminalOut = document.getElementById('serialTerminalOut');
+      const serialSearchInput = document.getElementById('serialSearchInput');
+
+      function renderSerialLogs() {
+        const q = serialSearchInput.value.trim().toLowerCase();
+        const filtered = serialLogs.filter(item => {
+          const tagOk = activeLogTag === 'all' || item.tag === activeLogTag;
+          const qOk = !q || item.line.toLowerCase().includes(q);
+          return tagOk && qOk;
+        });
+        serialTerminalOut.textContent = filtered.length
+          ? filtered.map(i => i.line).join('\n')
+          : '# No serial log lines match the current filter.';
+      }
+
+      document.querySelectorAll('.log-tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLogTag = btn.dataset.logTag;
+          document.querySelectorAll('.log-tag-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-cyan-500 text-slate-950 transition'
+              : 'log-tag-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-cyan-300 transition';
+          });
+          renderSerialLogs();
+        });
+      });
+      serialSearchInput.addEventListener('input', renderSerialLogs);
+      renderSerialLogs();
     })();
   </script>
 </body>
