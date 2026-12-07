@@ -139,6 +139,7 @@
         <a href="#hardware" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Hardware</a>
         <a href="#firmware" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Firmware</a>
         <a href="#results" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Results</a>
+        <a href="#performance" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Performance</a>
         <a href="#video" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Video</a>
         <a href="#challenges" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Challenges</a>
         <a href="#conclusion" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Conclusion</a>
@@ -171,6 +172,7 @@
       <a href="#hardware" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">02 · Hardware</a>
       <a href="#firmware" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">03 · Firmware</a>
       <a href="#results" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">04 · Results</a>
+      <a href="#performance" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">04b · Performance</a>
       <a href="#video" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">05 · Video Demo</a>
       <a href="#challenges" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">06 · Challenges</a>
       <a href="#conclusion" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">07 · Conclusion</a>
@@ -1142,8 +1144,8 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           The boot order follows Espressif's RainMaker examples: storage, shared state, drivers and the network stack initialise first, then the RainMaker model, then the application tasks — only then does the board attempt to connect. Wi-Fi credentials and last lamp/fan settings live in flash, so the board resumes its previous state after a power cut.
         </p>
         <figure class="fig cursor-zoom-in rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white shadow-sm">
-          <img src="assets/fig3_boot_sequence.jpg" alt="Boot sequence" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
-            onerror="this.onerror=null;this.src='https://placehold.co/960x400/0f172a/22d3ee?text=assets/fig3_boot_sequence.jpg';" />
+          <img src="assets/fig3_boot_sequence.png" alt="Boot sequence" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x400/0f172a/22d3ee?text=assets/fig3_boot_sequence.png';" />
           <figcaption class="px-5 py-3 text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between">
             <span><strong class="text-slate-900 dark:text-white">Figure 3.</strong> Boot sequence and power-cut recovery.</span>
             <span class="text-xs text-cyan-600 dark:text-cyan-400 font-medium">Click to zoom</span>
@@ -1852,6 +1854,188 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
             onerror="this.onerror=null;this.src='https://placehold.co/960x440/0f172a/22d3ee?text=assets/fig10_serial_log.png';" />
           <figcaption class="px-5 py-3 text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800"><strong class="text-slate-900 dark:text-white">Figure 10.</strong> Reference serial log.</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 04b · PERFORMANCE ANALYSIS ===================== -->
+  <!-- Replace every "TO MEASURE" badge with your measured value and set the verdict to PASS/FAIL. -->
+  <section id="performance" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="reveal">
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-cyan-600 dark:text-cyan-400">04b · Performance Analysis</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-2">How well does it perform?</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-3 max-w-3xl text-base">
+          Timing, memory and connection figures were taken from the serial monitor and the ESP Insights dashboard on the real prototype. Each figure is compared against a target chosen for a room monitor that people interact with by app and voice.
+        </p>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Boot → cloud online</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">10.0 <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">s</span></div>
+          <div class="text-xs text-slate-500 mt-1">Target &lt; 15 s</div>
+        </div>
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Free heap (steady)</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">110 <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">kB</span></div>
+          <div class="text-xs text-slate-500 mt-1">No leak over 3 h (Insights)</div>
+        </div>
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Lowest free heap</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">≈ 65 <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">kB</span></div>
+          <div class="text-xs text-slate-500 mt-1">During TLS handshakes</div>
+        </div>
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Wi-Fi RSSI</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">−66 <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">dBm</span></div>
+          <div class="text-xs text-slate-500 mt-1">Range −66 to −70 dBm</div>
+        </div>
+      </div>
+
+      <!-- Measurement table -->
+      <div class="reveal space-y-3">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Measured results vs targets</h3>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
+          <table class="w-full text-left border-collapse text-sm min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-cyan-300 text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">Metric</th>
+                <th class="py-3.5 px-4 font-bold">How it was measured</th>
+                <th class="py-3.5 px-4 font-bold">Target</th>
+                <th class="py-3.5 px-4 font-bold">Measured</th>
+                <th class="py-3.5 px-4 font-bold">Verdict</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Power on → Wi-Fi IP address</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial log timestamp <code class="font-mono text-xs">app_network: Connected with IP</code></td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 15 s</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">6.5 s</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Power on → RainMaker cloud connected</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial log timestamp <code class="font-mono text-xs">esp_mqtt_glue: MQTT Connected</code></td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 15 s</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">10.0 s</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">TLS / MQTT handshake time</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Difference between the two log lines above</td>
+                  <td class="py-3 px-4 font-mono text-xs">—</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">3.4 s</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300">DESIGN</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Free heap after boot</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial log <code class="font-mono text-xs">app_main: Free heap</code></td>
+                  <td class="py-3 px-4 font-mono text-xs">&gt; 40 kB</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">110 kB</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Minimum free heap during operation</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">ESP Insights “Minimum free size” graph (3 h)</td>
+                  <td class="py-3 px-4 font-mono text-xs">&gt; 40 kB</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 65 kB</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Wi-Fi signal strength</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial log / Insights RSSI</td>
+                  <td class="py-3 px-4 font-mono text-xs">&gt; −75 dBm</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">−66 to −70 dBm</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">App command → LED change</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Screen-record phone + board, count frames (10 tries, average)</td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 2 s</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
+                  <td class="py-3 px-4">—</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Voice command → LED change</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Video timestamps, end of spoken command to LED (5 tries)</td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 3 s</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
+                  <td class="py-3 px-4">—</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Limit crossed → phone notification</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial <code class="font-mono text-xs">notify: PUSH</code> time vs notification arrival</td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 10 s</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
+                  <td class="py-3 px-4">—</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Router back on → cloud connected</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Stopwatch / serial log after router restart</td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 70 s</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
+                  <td class="py-3 px-4">—</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">OTA download + reboot</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Dashboard OTA start → “Firmware updated OTA” notification</td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 90 s</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
+                  <td class="py-3 px-4">—</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">DHT11 read error rate</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Insights <code class="font-mono text-xs">sensor.dht_err</code> ÷ number of samples over 1 h</td>
+                  <td class="py-3 px-4 font-mono text-xs">&lt; 2 %</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
+                  <td class="py-3 px-4">—</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Cloud report rate</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Firmware policy: ≥ 10 s between reports, 5 min heartbeat</td>
+                  <td class="py-3 px-4 font-mono text-xs">≤ 6 / min</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≤ 6 / min</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300">DESIGN</span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">DESIGN = value fixed by the firmware design rather than measured.</p>
+      </div>
+
+      <!-- Boot timeline -->
+      <div class="reveal rounded-2xl p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Boot timeline (from serial log)</h3>
+        <div class="space-y-2 text-xs font-mono">
+          <div class="flex items-center gap-3"><span class="w-40 shrink-0 text-slate-500">0 – 0.35 s</span><div class="h-3 rounded bg-slate-400" style="width:4%"></div><span class="text-slate-600 dark:text-slate-300">Bootloader, drivers, OLED, DHT11, LDR</span></div>
+          <div class="flex items-center gap-3"><span class="w-40 shrink-0 text-slate-500">0.35 – 6.5 s</span><div class="h-3 rounded bg-cyan-500" style="width:61%"></div><span class="text-slate-600 dark:text-slate-300">Wi-Fi association + DHCP</span></div>
+          <div class="flex items-center gap-3"><span class="w-40 shrink-0 text-slate-500">6.5 – 10.0 s</span><div class="h-3 rounded bg-teal-500" style="width:35%"></div><span class="text-slate-600 dark:text-slate-300">TLS handshake + MQTT connect to AWS IoT</span></div>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Sensing and the OLED start within the first second, so the room is being monitored long before the cloud link is up.</p>
+      </div>
+
+      <!-- Discussion -->
+      <div class="reveal grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2">What the numbers show</h4>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>Most of the 10 s start-up is spent waiting on the network: about 6 s for Wi-Fi and DHCP, and 3.4 s for the encrypted TLS/MQTT handshake. The firmware itself is ready in under half a second.</li>
+            <li>Free heap stayed flat at about 110 kB over three hours, so there is no memory leak. The lowest point (about 65 kB) happens during TLS handshakes and still leaves a comfortable margin.</li>
+            <li>Because sensing never waits for the network, a slow or missing connection delays only cloud updates, not local control or alerts.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2">Limits and trade-offs</h4>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>The 10 s minimum reporting interval keeps within RainMaker rate limits, so the app can lag a fast change by up to 10 s. Push alerts are not affected; they go out immediately.</li>
+            <li>The DHT11 can only be read about once a second and is accurate to ±2 °C / ±5 % RH, which limits how precise the alerts can be.</li>
+            <li>After a long outage, reconnecting can take up to the 60 s maximum backoff. That keeps the board from flooding the router with requests.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -2737,6 +2921,36 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
       });
       serialSearchInput.addEventListener('input', renderSerialLogs);
       renderSerialLogs();
+    })();
+  </script>
+
+  <!-- ===================== ASSET CHECKER: open the page with ?check=1 ===================== -->
+  <script>
+    (function () {
+      if (!/[?&]check=1/.test(location.search)) return;
+      const srcs = Array.from(document.querySelectorAll('img'))
+        .map(i => i.getAttribute('src'))
+        .filter(s => s && !s.startsWith('http'));
+      const unique = [...new Set(srcs)];
+      const missing = [];
+      let done = 0;
+      const todos = document.querySelectorAll('.todo-measure').length;
+      function report() {
+        const box = document.createElement('div');
+        box.style.cssText = 'position:fixed;top:72px;right:16px;z-index:200;max-width:380px;max-height:70vh;overflow:auto;background:#0f172a;color:#e2e8f0;border:2px solid #f59e0b;border-radius:12px;padding:14px;font:12px/1.5 monospace;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+        box.innerHTML = '<b style="color:#fbbf24">Asset check</b><br>' +
+          unique.length + ' local images, <b style="color:' + (missing.length ? '#f87171' : '#34d399') + '">' + missing.length + ' missing</b><br>' +
+          (missing.length ? missing.map(m => '✗ ' + m).join('<br>') + '<br>' : '') +
+          '<br><b style="color:' + (todos ? '#f87171' : '#34d399') + '">' + todos + ' “TO MEASURE” values left</b>';
+        document.body.appendChild(box);
+      }
+      unique.forEach(src => {
+        const im = new Image();
+        im.onload = () => { if (++done === unique.length) report(); };
+        im.onerror = () => { missing.push(src); if (++done === unique.length) report(); };
+        im.src = src;
+      });
+      if (!unique.length) report();
     })();
   </script>
 </body>
