@@ -1142,8 +1142,8 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           The boot order follows Espressif's RainMaker examples: storage, shared state, drivers and the network stack initialise first, then the RainMaker model, then the application tasks — only then does the board attempt to connect. Wi-Fi credentials and last lamp/fan settings live in flash, so the board resumes its previous state after a power cut.
         </p>
         <figure class="fig cursor-zoom-in rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white shadow-sm">
-          <img src="assets/fig3_boot_sequence.png" alt="Boot sequence" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
-            onerror="this.onerror=null;this.src='https://placehold.co/960x400/0f172a/22d3ee?text=assets/fig3_boot_sequence.png';" />
+          <img src="assets/fig3_boot_sequence.jpg" alt="Boot sequence" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x400/0f172a/22d3ee?text=assets/fig3_boot_sequence.jpg';" />
           <figcaption class="px-5 py-3 text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between">
             <span><strong class="text-slate-900 dark:text-white">Figure 3.</strong> Boot sequence and power-cut recovery.</span>
             <span class="text-xs text-cyan-600 dark:text-cyan-400 font-medium">Click to zoom</span>
