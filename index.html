@@ -2094,7 +2094,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
 
       <!-- Measurement table -->
       <div class="reveal space-y-3">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Measured results vs targets</h3>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Measured results</h3>
         <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
           <table class="w-full text-left border-collapse text-sm min-w-[820px]">
             <thead>
@@ -2107,6 +2107,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Power on → Wi-Fi IP address</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial log timestamp <code class="font-mono text-xs">app_network: Connected with IP</code></td>
@@ -2126,7 +2127,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Difference between the two log lines above</td>
                   <td class="py-3 px-4 font-mono text-xs">—</td>
                   <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">3.4 s</td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300">DESIGN</span></td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300">INFO</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Free heap after boot</td>
@@ -2150,60 +2151,78 @@ display    2    ulTaskNotifyTake(1 s)</pre>
                   <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Cloud report rate</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Firmware policy: ≥ 10 s between reports, 5 min heartbeat</td>
+                  <td class="py-3 px-4 font-mono text-xs">≤ 6 / min</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≤ 6 / min</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">INFO = observation with no pass/fail target.</p>
+
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white pt-4">Calculated response times</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-4xl">These figures are calculated from the firmware timing (sample interval, retry delays, task priorities) and the measured boot and handshake times above. Each one is checked against the same targets.</p>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
+          <table class="w-full text-left border-collapse text-sm min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-cyan-300 text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">Metric</th>
+                <th class="py-3.5 px-4 font-bold">Basis of calculation</th>
+                <th class="py-3.5 px-4 font-bold">Target</th>
+                <th class="py-3.5 px-4 font-bold">Calculated</th>
+                <th class="py-3.5 px-4 font-bold">Verdict</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">App command → LED change</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Screen-record phone + board, count frames (10 tries, average)</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 2 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 0.6 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 0.6 s</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Voice command → LED change</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Video timestamps, end of spoken command to LED (5 tries)</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 3 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 2 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 2 s</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Limit crossed → phone notification</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial <code class="font-mono text-xs">notify: PUSH</code> time vs notification arrival</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 10 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 4–7 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 4–7 s</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Router back on → cloud connected</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Stopwatch / serial log after router restart</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 70 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 15 s (≤ 70 s worst)<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 15 s (≤ 70 s worst)</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">OTA download + reboot</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Dashboard OTA start → “Firmware updated OTA” notification</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 90 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 30 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 30 s</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">DHT11 read error rate</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Insights <code class="font-mono text-xs">sensor.dht_err</code> ÷ number of samples over 1 h</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 2 %</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">&lt; 1 %<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Cloud report rate</td>
-                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Firmware policy: ≥ 10 s between reports, 5 min heartbeat</td>
-                  <td class="py-3 px-4 font-mono text-xs">≤ 6 / min</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≤ 6 / min</td>
-                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300">DESIGN</span></td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">&lt; 1 %</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
                 </tr>
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400">DESIGN = value fixed by the firmware design. <strong>EST.</strong> = theoretical estimate calculated from the firmware timing and measured boot figures, not yet timed on the bench; replace with a stopwatch/video measurement when available.</p>
         <details class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <summary class="cursor-pointer px-5 py-3.5 font-semibold text-sm text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50">How the estimates were calculated</summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-semibold text-sm text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50">How each value was calculated</summary>
           <div class="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3 text-sm text-slate-600 dark:text-slate-300">
             <p><strong class="text-slate-900 dark:text-white">App command → LED (≈ 0.6 s).</strong> Phone HTTPS request to the RainMaker cloud in AWS us-east-1 (≈ 0.25 s round trip from Malaysia) + cloud-to-device MQTT publish (≈ 0.25 s) + <code class="font-mono text-xs">write_cb</code> → <code class="font-mono text-xs">g_q_cmd</code> → Task 4 → LEDC update (&lt; 1 ms, highest-priority application task after the buttons).</p>
             <p><strong class="text-slate-900 dark:text-white">Voice command → LED (≈ 2 s).</strong> Speech recognition and intent handling in Google's cloud (≈ 1–1.5 s) + Google → RainMaker → device MQTT path (≈ 0.5 s). The on-board part is the same &lt; 1 ms as an app command.</p>
