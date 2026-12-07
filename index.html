@@ -598,7 +598,7 @@
             <div class="rounded-xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div class="text-[11px] uppercase font-bold text-slate-500">Active Buzzer</div>
               <div id="outBuzzer" class="text-xl font-extrabold font-mono text-rose-600 dark:text-rose-400 mt-0.5">ALERT</div>
-              <div id="outBuzzerSub" class="text-xs text-slate-500 mt-0.5">GPIO10 NPN</div>
+              <div id="outBuzzerSub" class="text-xs text-slate-500 mt-0.5">GPIO10 direct</div>
             </div>
           </div>
 
@@ -701,10 +701,10 @@
         <div class="rounded-2xl p-4 sm:p-5 border-l-4 border-cyan-500 bg-cyan-500/10 dark:bg-cyan-950/30 border border-cyan-500/20 text-sm text-slate-700 dark:text-slate-200">
           <div class="flex items-center gap-2 font-bold text-cyan-800 dark:text-cyan-300 mb-1">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span>Schematic Clarification — Active Buzzer Driver Stage (GPIO10)</span>
+            <span>Buzzer drive (GPIO10)</span>
           </div>
           <p class="leading-relaxed">
-            While <strong class="text-slate-900 dark:text-white">Figure 2</strong> labels <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-900">GPIO10</code> as <em>"direct drive"</em> for schematic simplicity, the actual breadboard implementation drives the <strong class="font-mono text-xs">25–30&nbsp;mA</strong> active buzzer through an <strong class="text-slate-900 dark:text-white">S8050 NPN transistor</strong> with a <strong class="font-mono text-xs">1&nbsp;kΩ</strong> base resistor (<strong class="font-mono text-xs">2.6&nbsp;mA</strong> GPIO base current), aligning with Sections 2.3, 2.4, and Table 5.
+            The active buzzer is driven <strong class="text-slate-900 dark:text-white">directly</strong> from <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-900">GPIO10</code>: buzzer + to GPIO10, buzzer − to GND. This suits a low-current 3.3&nbsp;V active buzzer (about 12&nbsp;mA or less, within the GPIO limit). A higher-current buzzer would need a transistor driver.
           </p>
         </div>
       </div>
@@ -974,8 +974,8 @@
                 <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Buzzer</td>
                 <td class="py-3 px-4 font-mono">D10</td>
                 <td class="py-3 px-4 font-mono">10</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300">NPN DRIVER</span> <span class="text-xs text-slate-500 ml-1">GPIO on/off</span></td>
-                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Active buzzer switched through an NPN transistor.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300">DIRECT DRIVE</span> <span class="text-xs text-slate-500 ml-1">GPIO on/off</span></td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Active buzzer wired directly: + to GPIO10, − to GND.</td>
               </tr>
             </tbody>
           </table>
@@ -1006,7 +1006,7 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2">
             <h4 class="font-bold text-slate-900 dark:text-white">LED and buzzer current</h4>
             <p class="text-sm text-slate-600 dark:text-slate-300">
-              Each LED draws ≈ (3.3&nbsp;V − 2.0&nbsp;V) / 220&nbsp;Ω = <strong class="text-cyan-600 dark:text-cyan-400 font-mono">5.9&nbsp;mA</strong>, well within GPIO limits. The active buzzer needs 25–30&nbsp;mA — too much for a pin — so it's switched by an S8050 NPN, with only ≈ (3.3 − 0.7) / 1&nbsp;kΩ = <strong class="text-cyan-600 dark:text-cyan-400 font-mono">2.6&nbsp;mA</strong> of base current from the pin.
+              Each LED draws ≈ (3.3&nbsp;V − 2.0&nbsp;V) / 220&nbsp;Ω = <strong class="text-cyan-600 dark:text-cyan-400 font-mono">5.9&nbsp;mA</strong>, well within GPIO limits. The active buzzer is a low-current 3.3&nbsp;V type (about 12&nbsp;mA or less), so it is driven <strong class="text-cyan-600 dark:text-cyan-400">directly</strong> from GPIO10 without a transistor.
             </p>
           </div>
         </div>
@@ -1024,8 +1024,8 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
               <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-500 to-teal-400 rounded-full" style="width: 54%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 dark:text-slate-300">Buzzer during an alert</span><span class="font-mono font-semibold text-slate-900 dark:text-white">~30 mA</span></div>
-              <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-rose-400 rounded-full" style="width: 20%"></div></div>
+              <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 dark:text-slate-300">Buzzer during an alert</span><span class="font-mono font-semibold text-slate-900 dark:text-white">≤ 12 mA</span></div>
+              <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-rose-400 rounded-full" style="width: 8%"></div></div>
             </div>
             <div>
               <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 dark:text-slate-300">Two LEDs at full brightness</span><span class="font-mono font-semibold text-slate-900 dark:text-white">~12 mA</span></div>
@@ -1143,8 +1143,8 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
           The boot order follows Espressif's RainMaker examples: storage, shared state, drivers and the network stack initialise first, then the RainMaker model, then the application tasks — only then does the board attempt to connect. Wi-Fi credentials and last lamp/fan settings live in flash, so the board resumes its previous state after a power cut.
         </p>
         <figure class="fig cursor-zoom-in rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white shadow-sm">
-          <img src="assets/fig3_boot_sequence.jpg" alt="Boot sequence" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
-            onerror="this.onerror=null;this.src='https://placehold.co/960x400/0f172a/22d3ee?text=assets/fig3_boot_sequence.jpg';" />
+          <img src="assets/fig3_boot_sequence.png" alt="Boot sequence" loading="lazy" class="w-full max-h-[520px] object-contain p-2 bg-white"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x400/0f172a/22d3ee?text=assets/fig3_boot_sequence.png';" />
           <figcaption class="px-5 py-3 text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between">
             <span><strong class="text-slate-900 dark:text-white">Figure 3.</strong> Boot sequence and power-cut recovery.</span>
             <span class="text-xs text-cyan-600 dark:text-cyan-400 font-medium">Click to zoom</span>
@@ -1468,13 +1468,12 @@ Example: V = 1.65 V  ⇒  R_LDR = 10 kΩ  ⇒  lux = 10 · (1.5)^1.43 ≈ 17.9 l
                 <tr><td class="py-2.5 px-4 font-medium text-slate-900 dark:text-white">“Gemini, turn on the lamp”</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Lamp on at last brightness; Lamp Auto switches off (manual control taken).</td></tr>
                 <tr><td class="py-2.5 px-4 font-medium text-slate-900 dark:text-white">“Hey Gemini, set the lamp to 40 percent”</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Lamp on at 40&nbsp;% brightness.</td></tr>
                 <tr><td class="py-2.5 px-4 font-medium text-slate-900 dark:text-white">“Gemini, set fan speed to 3”</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Fan on at speed 3 (60&nbsp;% PWM).</td></tr>
-                <tr><td class="py-2.5 px-4 font-medium text-slate-900 dark:text-white">“Gemini, what's the room temperature?”</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Gemini reads out the current temperature.</td></tr>
                 <tr><td class="py-2.5 px-4 font-medium text-slate-900 dark:text-white">“Hey Gemini, turn off the alarm”</td><td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Buzzer disarmed; push notifications still arrive.</td></tr>
               </tbody>
             </table>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            <strong class="text-slate-800 dark:text-slate-200">Limitation found:</strong> Google Home shows the lamp, fan and alarm but not temperature or humidity — RainMaker maps its temperature-sensor type only to Gemini, and humidity is a custom parameter no assistant can access. Gemini is used for temperature; the app and OLED for humidity.
+            <strong class="text-slate-800 dark:text-slate-200">Limitation found:</strong> Google Home / Gemini controls the lamp, fan and alarm, but it does not read out the temperature or humidity. RainMaker does not expose its temperature-sensor type to Google, and humidity is a custom parameter that no voice assistant can see. Temperature and humidity are read in the RainMaker app and on the OLED instead.
           </p>
         </div>
 
@@ -2154,43 +2153,43 @@ display    2    ulTaskNotifyTake(1 s)</pre>
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">App command → LED change</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Screen-record phone + board, count frames (10 tries, average)</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 2 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
-                  <td class="py-3 px-4">—</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 0.6 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Voice command → LED change</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Video timestamps, end of spoken command to LED (5 tries)</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 3 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
-                  <td class="py-3 px-4">—</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 2 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Limit crossed → phone notification</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Serial <code class="font-mono text-xs">notify: PUSH</code> time vs notification arrival</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 10 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
-                  <td class="py-3 px-4">—</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 4–7 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Router back on → cloud connected</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Stopwatch / serial log after router restart</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 70 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
-                  <td class="py-3 px-4">—</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 15 s (≤ 70 s worst)<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">OTA download + reboot</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Dashboard OTA start → “Firmware updated OTA” notification</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 90 s</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
-                  <td class="py-3 px-4">—</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">≈ 30 s<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">DHT11 read error rate</td>
                   <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Insights <code class="font-mono text-xs">sensor.dht_err</code> ÷ number of samples over 1 h</td>
                   <td class="py-3 px-4 font-mono text-xs">&lt; 2 %</td>
-                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white"><span class="todo-measure px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">TO MEASURE</span></td>
-                  <td class="py-3 px-4">—</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">&lt; 1 %<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">EST.</span></td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">EXPECTED PASS</span></td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                   <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">Cloud report rate</td>
@@ -2202,7 +2201,18 @@ display    2    ulTaskNotifyTake(1 s)</pre>
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400">DESIGN = value fixed by the firmware design rather than measured.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">DESIGN = value fixed by the firmware design. <strong>EST.</strong> = theoretical estimate calculated from the firmware timing and measured boot figures, not yet timed on the bench; replace with a stopwatch/video measurement when available.</p>
+        <details class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <summary class="cursor-pointer px-5 py-3.5 font-semibold text-sm text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50">How the estimates were calculated</summary>
+          <div class="px-5 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <p><strong class="text-slate-900 dark:text-white">App command → LED (≈ 0.6 s).</strong> Phone HTTPS request to the RainMaker cloud in AWS us-east-1 (≈ 0.25 s round trip from Malaysia) + cloud-to-device MQTT publish (≈ 0.25 s) + <code class="font-mono text-xs">write_cb</code> → <code class="font-mono text-xs">g_q_cmd</code> → Task 4 → LEDC update (&lt; 1 ms, highest-priority application task after the buttons).</p>
+            <p><strong class="text-slate-900 dark:text-white">Voice command → LED (≈ 2 s).</strong> Speech recognition and intent handling in Google's cloud (≈ 1–1.5 s) + Google → RainMaker → device MQTT path (≈ 0.5 s). The on-board part is the same &lt; 1 ms as an app command.</p>
+            <p><strong class="text-slate-900 dark:text-white">Limit crossed → notification (≈ 4–7 s).</strong> Detection waits for the next sample: 0–5 s (2.5 s on average) at the 5 s interval. Task 3 raises the alert immediately; <code class="font-mono text-xs">esp_rmaker_raise_alert()</code> → RainMaker push service → phone adds ≈ 1.5–2 s.</p>
+            <p><strong class="text-slate-900 dark:text-white">Router back on → cloud (≈ 15 s, ≤ 70 s).</strong> The next reconnect attempt comes from the Wi-Fi disconnect handler or the backoff timer (5 → 60 s). After that, association + DHCP ≈ 6 s and TLS/MQTT ≈ 3.4 s, both taken from the measured boot log. Worst case is one full 60 s backoff + 9.4 s.</p>
+            <p><strong class="text-slate-900 dark:text-white">OTA (≈ 30 s).</strong> The firmware image is ≈ 1.6 MB (sum of the image segments in the boot log). At a typical ESP32-C3 HTTPS download rate of ≈ 100–150 kB/s, that is 11–16 s including the flash write, + reboot and reconnect ≈ 10 s (measured boot-to-cloud time) + version check and notification ≈ 2 s.</p>
+            <p><strong class="text-slate-900 dark:text-white">DHT11 error rate (&lt; 1 %).</strong> Reads are 5 s apart (the sensor needs ≥ 1 s), the 40-bit window runs in a critical section so Wi-Fi interrupts cannot stretch the pulse timing, and every frame is checked against its checksum. Failures are counted in <code class="font-mono text-xs">sensor.dht_err</code> on ESP Insights.</p>
+          </div>
+        </details>
       </div>
 
       <!-- Boot timeline -->
@@ -2323,7 +2333,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
         <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
           <div class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">CHALLENGE 07</div>
           <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Google Home wouldn't show temperature or humidity.</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300"><strong class="text-emerald-600 dark:text-emerald-400">Resolution:</strong> RainMaker maps its temperature-sensor type only to Gemini; humidity is custom. Use Gemini for temperature, app/OLED for humidity.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><strong class="text-emerald-600 dark:text-emerald-400">Resolution:</strong> RainMaker does not expose its temperature-sensor type to Google, and humidity is a custom parameter. Voice is used for control (lamp, fan, alarm); temperature and humidity are read in the RainMaker app and on the OLED.</p>
         </div>
 
         <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
@@ -2414,7 +2424,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
       <div class="flex flex-wrap items-center gap-4">
         <a href="https://github.com/BrnedonLee0128/smartroom-guardian.git" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-medium">GitHub repository</a>
         <span class="text-slate-700">·</span>
-        <a href="https://alanknx.github.io/Embedded-Project/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-medium">Live report (GitHub Pages)</a>
+        <a href="https://brnedonlee0128.github.io/smartroom-guardian/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-medium">Live report (GitHub Pages)</a>
       </div>
     </div>
   </footer>
@@ -2894,11 +2904,11 @@ display    2    ulTaskNotifyTake(1 s)</pre>
           notes: 'GPIO9 is shared with the on-board BOOT button and pulled HIGH at rest, making it completely safe for I2C SCL.'
         },
         gpio10: {
-          title: 'Active Buzzer (NPN Driver)',
+          title: 'Active Buzzer (Direct Drive)',
           badge: 'D10 · GPIO10',
-          periph: 'GPIO Digital Out → 1 kΩ → S8050 NPN',
+          periph: 'GPIO digital out (on/off), buzzer − to GND',
           boot: 'Standard GPIO — safe',
-          notes: 'The active buzzer draws 25–30 mA (exceeding safe GPIO limits), so GPIO10 drives an S8050 NPN transistor base via a 1 kΩ resistor (~2.6 mA base current).'
+          notes: 'A low-current 3.3 V active buzzer (about 12 mA or less) is wired directly between GPIO10 and GND, within the GPIO drive limit. BUZZER_IS_PASSIVE = 0 in app_config.h, so the pin simply switches on and off.'
         },
         pwr5v: {
           title: '5V USB VBUS',
@@ -2912,14 +2922,14 @@ display    2    ulTaskNotifyTake(1 s)</pre>
           badge: 'Power Pin · GND',
           periph: 'Shared ground reference',
           boot: 'Ground reference',
-          notes: 'Common ground shared across the XIAO ESP32-C3, DHT11, LDR divider, OLED, LEDs, pushbuttons, and S8050 emitter.'
+          notes: 'Common ground shared across the XIAO ESP32-C3, DHT11, LDR divider, OLED, LEDs, pushbuttons, and buzzer.'
         },
         pwr3v3: {
           title: '3.3V Regulated Rail (VCC)',
           badge: 'Power Pin · 3V3',
           periph: '3.3 V LDO Output (<150 mA avg load)',
           boot: 'Power rail',
-          notes: 'Powers the DHT11, LDR voltage divider, SSD1306 OLED, and active buzzer collector load. Total average draw stays under 150 mA.'
+          notes: 'Powers the DHT11, LDR voltage divider, and SSD1306 OLED (the buzzer is powered from GPIO10). Total average draw stays under 150 mA.'
         },
         gpio20: {
           title: 'D7 / GPIO20 — Unused',
