@@ -2339,25 +2339,22 @@ display    2    ulTaskNotifyTake(1 s)</pre>
         <p class="text-sm text-slate-600 dark:text-slate-300">The phone and the board never talk directly. The cloud's stored parameters are the shared state: the board writes them over MQTT, the app reads and writes them over REST, and a PUT from the app is forwarded to the board as an MQTT message that enters the same command queue as voice and RainMaker-app commands.</p>
       </div>
 
-      <!-- Quick tour video: replace APP_VIDEO_ID in the 2 links below with the YouTube ID, e.g. youtu.be/AbC123xyz -> AbC123xyz -->
-      <div class="reveal grid lg:grid-cols-5 gap-6 items-center">
-        <div class="lg:col-span-3 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-2xl">
-          <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-            <span class="truncate">Custom app · quick tour (20 s)</span>
-            <a href="https://youtu.be/APP_VIDEO_ID" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline shrink-0">Direct URL ↗</a>
-          </div>
-          <div class="relative w-full aspect-video bg-black">
-            <iframe class="absolute inset-0 w-full h-full border-0"
-              src="https://www.youtube.com/embed/APP_VIDEO_ID"
-              title="SmartRoom Guardian custom app quick tour"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <!-- Quick tour video (vertical phone recording): assets/app_tour.mp4, H.264 MP4, keep it under ~25 MB -->
+      <div class="reveal grid md:grid-cols-[auto_1fr] gap-8 items-center">
+        <div class="mx-auto w-[260px] sm:w-[300px] rounded-[2.2rem] p-2.5 bg-slate-900 border border-slate-700 shadow-2xl">
+          <div class="rounded-[1.7rem] overflow-hidden bg-black aspect-[9/19.5]">
+            <video class="w-full h-full object-contain" controls playsinline preload="metadata" muted loop poster="assets/app_dashboard.png">
+              <source src="assets/app_tour.mp4" type="video/mp4" />
+              Your browser cannot play this video. <a href="assets/app_tour.mp4">Download it here.</a>
+            </video>
           </div>
         </div>
-        <div class="lg:col-span-2 space-y-3">
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Quick tour</h3>
+        <div class="space-y-3 max-w-xl">
+          <div class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">QUICK TOUR · 20 s</div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">The app in action</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300">A 20-second walk through every screen: login, live readings and charts, lamp / fan / alarm controls, threshold sliders, alerts and the System card.</p>
           <p class="text-sm text-slate-600 dark:text-slate-300">The board's response to app commands, the alert, the offline badge and session restore are shown in the screenshots below (B1–B6) and verified in tests AT-24 to AT-31.</p>
+          <a href="assets/app_tour.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold hover:bg-amber-400 transition">Open video full screen ↗</a>
         </div>
       </div>
 
@@ -3532,6 +3529,9 @@ Future&lt;http.Response&gt; _authed(Future&lt;http.Response&gt; Function(Map&lt;
         .map(i => i.getAttribute('src'))
         .filter(s => s && !s.startsWith('http'));
       const unique = [...new Set(srcs)];
+      const vids = [...new Set(Array.from(document.querySelectorAll('video source'))
+        .map(v => v.getAttribute('src')).filter(s => s && !s.startsWith('http')))];
+      const total = unique.length + vids.length;
       const missing = [];
       let done = 0;
       const todos = document.querySelectorAll('.todo-measure').length;
@@ -3539,18 +3539,24 @@ Future&lt;http.Response&gt; _authed(Future&lt;http.Response&gt; Function(Map&lt;
         const box = document.createElement('div');
         box.style.cssText = 'position:fixed;top:72px;right:16px;z-index:200;max-width:380px;max-height:70vh;overflow:auto;background:#0f172a;color:#e2e8f0;border:2px solid #f59e0b;border-radius:12px;padding:14px;font:12px/1.5 monospace;box-shadow:0 10px 30px rgba(0,0,0,.5)';
         box.innerHTML = '<b style="color:#fbbf24">Asset check</b><br>' +
-          unique.length + ' local images, <b style="color:' + (missing.length ? '#f87171' : '#34d399') + '">' + missing.length + ' missing</b><br>' +
+          unique.length + ' local images, ' + vids.length + ' local videos, <b style="color:' + (missing.length ? '#f87171' : '#34d399') + '">' + missing.length + ' missing</b><br>' +
           (missing.length ? missing.map(m => '✗ ' + m).join('<br>') + '<br>' : '') +
           '<br><b style="color:' + (todos ? '#f87171' : '#34d399') + '">' + todos + ' “TO MEASURE” values left</b>';
         document.body.appendChild(box);
       }
       unique.forEach(src => {
         const im = new Image();
-        im.onload = () => { if (++done === unique.length) report(); };
-        im.onerror = () => { missing.push(src); if (++done === unique.length) report(); };
+        im.onload = () => { if (++done === total) report(); };
+        im.onerror = () => { missing.push(src); if (++done === total) report(); };
         im.src = src;
       });
-      if (!unique.length) report();
+      vids.forEach(src => {
+        fetch(src, { method: 'HEAD' })
+          .then(r => { if (!r.ok) missing.push(src); })
+          .catch(() => missing.push(src))
+          .finally(() => { if (++done === total) report(); });
+      });
+      if (!total) report();
     })();
   </script>
 </body>
