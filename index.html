@@ -2339,6 +2339,28 @@ display    2    ulTaskNotifyTake(1 s)</pre>
         <p class="text-sm text-slate-600 dark:text-slate-300">The phone and the board never talk directly. The cloud's stored parameters are the shared state: the board writes them over MQTT, the app reads and writes them over REST, and a PUT from the app is forwarded to the board as an MQTT message that enters the same command queue as voice and RainMaker-app commands.</p>
       </div>
 
+      <!-- Quick tour video: replace APP_VIDEO_ID in the 2 links below with the YouTube ID, e.g. youtu.be/AbC123xyz -> AbC123xyz -->
+      <div class="reveal grid lg:grid-cols-5 gap-6 items-center">
+        <div class="lg:col-span-3 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-2xl">
+          <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+            <span class="truncate">Custom app · quick tour (20 s)</span>
+            <a href="https://youtu.be/APP_VIDEO_ID" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline shrink-0">Direct URL ↗</a>
+          </div>
+          <div class="relative w-full aspect-video bg-black">
+            <iframe class="absolute inset-0 w-full h-full border-0"
+              src="https://www.youtube.com/embed/APP_VIDEO_ID"
+              title="SmartRoom Guardian custom app quick tour"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Quick tour</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">A 20-second walk through every screen: login, live readings and charts, lamp / fan / alarm controls, threshold sliders, alerts and the System card.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300">The board's response to app commands, the alert, the offline badge and session restore are shown in the screenshots below (B1–B6) and verified in tests AT-24 to AT-31.</p>
+        </div>
+      </div>
+
       <!-- Screenshots -->
       <div class="reveal space-y-3">
         <h3 class="text-xl font-bold text-slate-900 dark:text-white">Screens</h3>
