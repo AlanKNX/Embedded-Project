@@ -140,6 +140,7 @@
         <a href="#firmware" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Firmware</a>
         <a href="#results" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Results</a>
         <a href="#performance" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Performance</a>
+        <a href="#customapp" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Bonus App</a>
         <a href="#video" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Video</a>
         <a href="#challenges" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Challenges</a>
         <a href="#conclusion" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Conclusion</a>
@@ -173,6 +174,7 @@
       <a href="#firmware" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">03 · Firmware</a>
       <a href="#results" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">04 · Results</a>
       <a href="#performance" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">04b · Performance</a>
+      <a href="#customapp" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-amber-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800">04c · Bonus: Custom App</a>
       <a href="#video" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">05 · Video Demo</a>
       <a href="#challenges" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">06 · Challenges</a>
       <a href="#conclusion" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">07 · Conclusion</a>
@@ -2267,6 +2269,302 @@ display    2    ulTaskNotifyTake(1 s)</pre>
     </div>
   </section>
 
+
+  <!-- ===================== 04c · BONUS CHALLENGE: CUSTOM MOBILE APP ===================== -->
+  <!-- Put app screenshots in assets/ (app_login.png ... app_system.png). Change each VERIFY badge to PASS after running the test,
+       and replace the "—" latency values with the numbers from the app's System card. -->
+  <section id="customapp" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">04c · Bonus Challenge</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-2">Custom mobile app</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl text-base">
+            Instead of relying only on the RainMaker app, I built my own Android app in Flutter. The board did not change: it still talks to the cloud over <strong class="text-slate-900 dark:text-white">MQTT</strong>, and my app talks to the same cloud through the RainMaker <strong class="text-slate-900 dark:text-white">HTTP REST API</strong>, which is exactly the split the bonus asks for.
+          </p>
+        </div>
+        <a href="https://github.com/BrnedonLee0128/smartroom-guardian/tree/main/mobile_app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold hover:bg-amber-400 transition shadow-sm">
+          <span>App source (mobile_app/)</span><span>↗</span>
+        </a>
+      </div>
+
+      <!-- Architecture -->
+      <div class="reveal rounded-2xl p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">How the data flows</h3>
+        <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-3 text-center">
+          <div class="rounded-xl p-4 bg-teal-700 text-white">
+            <div class="font-bold">ESP32-C3</div>
+            <div class="text-xs opacity-90 mt-1">SmartRoom Guardian firmware<br/>RainMaker agent, 8 FreeRTOS tasks</div>
+          </div>
+          <div class="text-xs font-mono text-slate-600 dark:text-slate-300">
+            <div class="font-bold text-teal-700 dark:text-teal-300">MQTT / TLS · 8883</div>
+            <div class="text-lg leading-none my-1">⇄</div>
+            <div>publish params · receive set</div>
+          </div>
+          <div class="rounded-xl p-4 bg-amber-500/15 border border-amber-500/40">
+            <div class="font-bold text-slate-900 dark:text-white">ESP RainMaker cloud</div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">AWS IoT Core broker<br/>stored params + online status<br/>REST API</div>
+          </div>
+          <div class="text-xs font-mono text-slate-600 dark:text-slate-300">
+            <div class="font-bold text-cyan-700 dark:text-cyan-300">HTTPS REST · 443</div>
+            <div class="text-lg leading-none my-1">⇄</div>
+            <div>GET every 5 s · PUT on tap</div>
+          </div>
+          <div class="rounded-xl p-4 bg-cyan-500/15 border border-cyan-500/40">
+            <div class="font-bold text-slate-900 dark:text-white">Flutter app (Android)</div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">login · live tiles · charts<br/>controls · alerts · latency</div>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">The phone and the board never talk directly. The cloud's stored parameters are the shared state: the board writes them over MQTT, the app reads and writes them over REST, and a PUT from the app is forwarded to the board as an MQTT message that enters the same command queue as voice and RainMaker-app commands.</p>
+      </div>
+
+      <!-- Screenshots -->
+      <div class="reveal space-y-3">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Screens</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <img src="assets/app_login.png" alt="Login with my RainMaker account." loading="lazy" class="w-full h-80 object-contain p-1 bg-white dark:bg-slate-900" onerror="this.onerror=null;this.src='https://placehold.co/360x640/0f172a/fbbf24?text=assets/app_login.png';" />
+              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>B1.</strong> Login with my RainMaker account.</figcaption>
+            </figure>
+            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <img src="assets/app_dashboard.png" alt="Live readings and trend charts." loading="lazy" class="w-full h-80 object-contain p-1 bg-white dark:bg-slate-900" onerror="this.onerror=null;this.src='https://placehold.co/360x640/0f172a/fbbf24?text=assets/app_dashboard.png';" />
+              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>B2.</strong> Live readings and trend charts.</figcaption>
+            </figure>
+            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <img src="assets/app_controls.png" alt="Lamp, fan, alarm and threshold controls." loading="lazy" class="w-full h-80 object-contain p-1 bg-white dark:bg-slate-900" onerror="this.onerror=null;this.src='https://placehold.co/360x640/0f172a/fbbf24?text=assets/app_controls.png';" />
+              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>B3.</strong> Lamp, fan, alarm and threshold controls.</figcaption>
+            </figure>
+            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <img src="assets/app_alert.png" alt="Alert banner when the board raises an alert." loading="lazy" class="w-full h-80 object-contain p-1 bg-white dark:bg-slate-900" onerror="this.onerror=null;this.src='https://placehold.co/360x640/0f172a/fbbf24?text=assets/app_alert.png';" />
+              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>B4.</strong> Alert banner when the board raises an alert.</figcaption>
+            </figure>
+            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <img src="assets/app_offline.png" alt="Offline badge when the board loses power." loading="lazy" class="w-full h-80 object-contain p-1 bg-white dark:bg-slate-900" onerror="this.onerror=null;this.src='https://placehold.co/360x640/0f172a/fbbf24?text=assets/app_offline.png';" />
+              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>B5.</strong> Offline badge when the board loses power.</figcaption>
+            </figure>
+            <figure class="fig cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <img src="assets/app_system.png" alt="System card: REST round-trip and command latency." loading="lazy" class="w-full h-80 object-contain p-1 bg-white dark:bg-slate-900" onerror="this.onerror=null;this.src='https://placehold.co/360x640/0f172a/fbbf24?text=assets/app_system.png';" />
+              <figcaption class="p-2.5 text-xs text-slate-600 dark:text-slate-400"><strong>B6.</strong> System card: REST round-trip and command latency.</figcaption>
+            </figure>
+        </div>
+      </div>
+
+      <!-- Endpoints + flow -->
+      <div class="reveal grid lg:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">REST endpoints used</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
+            <table class="w-full text-left border-collapse text-sm min-w-[560px]">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-cyan-300 text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">Method</th><th class="py-3.5 px-4 font-bold">Path</th><th class="py-3.5 px-4 font-bold">Purpose</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">POST</span></td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-900 dark:text-white">/v1/login2 {user_name, password}</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Sign in; returns access + refresh tokens</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">POST</span></td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-900 dark:text-white">/v1/login2 {user_name, refreshtoken}</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Silent token refresh when the access token expires</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">GET</span></td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-900 dark:text-white">/v1/user/nodes?node_details=true</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Find the SmartRoom Guardian node</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">GET</span></td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-900 dark:text-white">/v1/user/nodes/params?node_id=…</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Read all device parameters (every 5 s)</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">GET</span></td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-900 dark:text-white">/v1/user/nodes/status?node_id=…</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Online / offline (every 3rd poll)</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">PUT</span></td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-900 dark:text-white">/v1/user/nodes/params?node_id=…</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Send a command, e.g. <code class="font-mono text-xs">{"Lamp":{"Power":true}}</code></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Every request carries the access token in the <code class="font-mono">Authorization</code> header. On a 401 the app refreshes the token once and retries, so a session never drops back to the login screen.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">What happens when it runs</h3>
+          <ol class="space-y-3">
+          <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg grid place-items-center bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">1</span><div><div class="font-semibold text-slate-900 dark:text-white text-sm">Restore session</div><p class="text-sm text-slate-600 dark:text-slate-300">On launch the app looks for a saved refresh token; if found it signs in silently, otherwise it shows the login screen.</p></div></li>
+          <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg grid place-items-center bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">2</span><div><div class="font-semibold text-slate-900 dark:text-white text-sm">Find the node</div><p class="text-sm text-slate-600 dark:text-slate-300">Lists the account's nodes, picks SmartRoom Guardian and remembers its node ID.</p></div></li>
+          <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg grid place-items-center bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">3</span><div><div class="font-semibold text-slate-900 dark:text-white text-sm">Poll every 5 s</div><p class="text-sm text-slate-600 dark:text-slate-300">GETs the parameters, parses the JSON into a typed <code class="font-mono text-xs">NodeState</code> and redraws.</p></div></li>
+          <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg grid place-items-center bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">4</span><div><div class="font-semibold text-slate-900 dark:text-white text-sm">Keep history</div><p class="text-sm text-slate-600 dark:text-slate-300">Each sample joins a 120-point buffer (≈ 10 min) that feeds the trend charts.</p></div></li>
+          <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg grid place-items-center bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">5</span><div><div class="font-semibold text-slate-900 dark:text-white text-sm">Send commands</div><p class="text-sm text-slate-600 dark:text-slate-300">A switch or slider sends an HTTP PUT immediately; the cloud relays it to the board over MQTT and Task 4 drives the output.</p></div></li>
+          <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg grid place-items-center bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">6</span><div><div class="font-semibold text-slate-900 dark:text-white text-sm">Detect alerts</div><p class="text-sm text-slate-600 dark:text-slate-300">If <code class="font-mono text-xs">Alert Count</code> rises between polls: banner, vibration and sound.</p></div></li>
+          <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg grid place-items-center bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">7</span><div><div class="font-semibold text-slate-900 dark:text-white text-sm">Save battery</div><p class="text-sm text-slate-600 dark:text-slate-300">Polling pauses when the app goes to the background and resumes on return.</p></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="reveal grid lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-2 rounded-2xl p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Code organisation</h3>
+          <ul class="space-y-2 text-sm">
+            <li><code class="font-mono text-xs text-cyan-700 dark:text-cyan-300">lib/main.dart</code><span class="block text-slate-600 dark:text-slate-300">Theme, session restore, first screen</span></li>
+            <li><code class="font-mono text-xs text-cyan-700 dark:text-cyan-300">lib/services/rainmaker_api.dart</code><span class="block text-slate-600 dark:text-slate-300">All HTTP calls, tokens, latency timing</span></li>
+            <li><code class="font-mono text-xs text-cyan-700 dark:text-cyan-300">lib/models/node_state.dart</code><span class="block text-slate-600 dark:text-slate-300">RainMaker JSON → typed values per device</span></li>
+            <li><code class="font-mono text-xs text-cyan-700 dark:text-cyan-300">lib/screens/login_screen.dart</code><span class="block text-slate-600 dark:text-slate-300">Sign-in form</span></li>
+            <li><code class="font-mono text-xs text-cyan-700 dark:text-cyan-300">lib/screens/dashboard_screen.dart</code><span class="block text-slate-600 dark:text-slate-300">Polling, history, controls, alerts, background pause</span></li>
+            <li><code class="font-mono text-xs text-cyan-700 dark:text-cyan-300">lib/widgets/metric_tile.dart · sparkline.dart</code><span class="block text-slate-600 dark:text-slate-300">Reading tiles and CustomPainter trend charts</span></li>
+          </ul>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Flutter 3 · Dart 3 · Material 3 · packages <code class="font-mono">http</code>, <code class="font-mono">shared_preferences</code></p>
+        </div>
+        <div class="lg:col-span-3 rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+            <span class="text-amber-400">mobile_app/lib/services/rainmaker_api.dart</span>
+            <button type="button" data-copy-target="app-code-pre" class="copy-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-cyan-300 transition">Copy</button>
+          </div>
+          <pre id="app-code-pre" class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">/* lib/services/rainmaker_api.dart - cloud -&gt; app over HTTP REST */
+static const _base = 'https://api.rainmaker.espressif.com/v1';
+
+Future&lt;Map&lt;String, dynamic&gt;&gt; getParams(String nodeId) async {
+  final sw = Stopwatch()..start();
+  final r = await _authed((h) =&gt; http.get(
+      Uri.parse('$_base/user/nodes/params?node_id=$nodeId'), headers: h));
+  lastLatency = sw.elapsed;                 // shown on the System card
+  return jsonDecode(r.body) as Map&lt;String, dynamic&gt;;
+}
+
+Future&lt;void&gt; setParams(String nodeId, Map&lt;String, dynamic&gt; payload) async {
+  // e.g. {"Lamp": {"Power": true}}  -&gt; cloud -&gt; MQTT -&gt; write_cb -&gt; g_q_cmd -&gt; Task 4
+  await _authed((h) =&gt; http.put(
+      Uri.parse('$_base/user/nodes/params?node_id=$nodeId'),
+      headers: h, body: jsonEncode(payload)));
+}
+
+/* every call: Authorization header; on 401 refresh the token once and retry */
+Future&lt;http.Response&gt; _authed(Future&lt;http.Response&gt; Function(Map&lt;String, String&gt;) call) async {
+  var r = await call(_headers());
+  if (r.statusCode == 401 &amp;&amp; await _refresh()) r = await call(_headers());
+  if (r.statusCode &gt;= 300) throw ApiException(r.statusCode, r.body);
+  return r;
+}</pre>
+        </div>
+      </div>
+
+      <!-- Requirements + tests -->
+      <div class="reveal space-y-3">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Bonus requirements and acceptance tests</h3>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="rounded-xl p-4 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">R13</span><p class="text-sm text-slate-700 dark:text-slate-300 mt-2">Custom app shows live cloud data over HTTP REST; device to cloud stays on MQTT.</p></div>
+          <div class="rounded-xl p-4 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">R14</span><p class="text-sm text-slate-700 dark:text-slate-300 mt-2">Custom app controls the lamp, fan, alarm and thresholds.</p></div>
+          <div class="rounded-xl p-4 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800"><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">R15</span><p class="text-sm text-slate-700 dark:text-slate-300 mt-2">Custom app alerts the user, shows offline state and keeps the session.</p></div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-sm">
+          <table class="w-full text-left border-collapse text-sm min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-cyan-300 text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">Test</th><th class="py-3.5 px-4 font-bold">Req</th><th class="py-3.5 px-4 font-bold">What I do</th><th class="py-3.5 px-4 font-bold">Expected</th><th class="py-3.5 px-4 font-bold">Verdict</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-24</td>
+                <td class="py-3 px-4 font-mono text-xs">R13</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Sign in with RainMaker email and password.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Dashboard opens and finds the node.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-25</td>
+                <td class="py-3 px-4 font-mono text-xs">R13</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Compare readings with the RainMaker app and OLED.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Values match; refresh within ≈ 5 s.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-26</td>
+                <td class="py-3 px-4 font-mono text-xs">R14</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Toggle lamp, set brightness 30 %.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">LED responds &lt; 2 s; RainMaker app agrees.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-27</td>
+                <td class="py-3 px-4 font-mono text-xs">R14</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Change fan speed; arm / disarm alarm.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Fan LED and buzzer follow.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-28</td>
+                <td class="py-3 px-4 font-mono text-xs">R14</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Move the Temp High slider.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">New limit shows in RainMaker app; firmware uses it.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-29</td>
+                <td class="py-3 px-4 font-mono text-xs">R15</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Warm DHT11 past Temp High, app open.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Banner, vibration and sound; chart crosses limit line.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-30</td>
+                <td class="py-3 px-4 font-mono text-xs">R15</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Unplug the board for 1 min.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Badge → Offline, then Online after power returns.</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-31</td>
+                <td class="py-3 px-4 font-mono text-xs">R15</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Close and reopen the app.</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Opens straight to dashboard (session restored).</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- App performance -->
+      <div class="reveal grid sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">REST round-trip (GET params)</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">— <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">ms</span></div>
+          <div class="text-xs text-slate-500 mt-1">System card, average of 10 · target &lt; 1000 ms</div>
+        </div>
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Command latency (PUT)</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">— <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">ms</span></div>
+          <div class="text-xs text-slate-500 mt-1">Tap → cloud accepted · target &lt; 2000 ms</div>
+        </div>
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Data refresh</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">5 <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">s</span></div>
+          <div class="text-xs text-slate-500 mt-1">Poll period (design value) · status every 15 s</div>
+        </div>
+      </div>
+
+      <!-- Limits -->
+      <div class="reveal rounded-2xl p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+        <h4 class="font-bold text-slate-900 dark:text-white mb-2">Limits and trade-offs</h4>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+          <li>The app polls instead of receiving pushes, so a change can take up to ≈ 5 s to appear (plus the board's own 10 s report interval). That is fine for a room monitor and keeps the app simple.</li>
+          <li>In-app alerts fire only while the app is open; background alerts still come from RainMaker push notifications, which keep working alongside it.</li>
+          <li>Accounts created with Google sign-in have no password, so one must be set in the RainMaker app before the REST login works.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== 05 · VIDEO DEMONSTRATION ===================== -->
   <section id="video" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -2372,6 +2670,18 @@ display    2    ulTaskNotifyTake(1 s)</pre>
           <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">After a power cut the router boots slower than the board.</h4>
           <p class="text-sm text-slate-600 dark:text-slate-300"><strong class="text-emerald-600 dark:text-emerald-400">Resolution:</strong> The connectivity task retries with growing delays and restores saved lamp/fan settings automatically.</p>
         </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <div class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">CHALLENGE 11</div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Custom app build failed: “Unrecognized option --enable-native-access”.</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><strong class="text-emerald-600 dark:text-emerald-400">Resolution:</strong> Flutter had picked up an old Java 8. Installed OpenJDK 21 and pointed Flutter at it with <code class="font-mono text-xs px-1 rounded bg-slate-100 dark:bg-slate-800">flutter config --jdk-dir</code>.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <div class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">CHALLENGE 12</div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Next build stopped: Android NDK 28.2.13676358 missing.</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><strong class="text-emerald-600 dark:text-emerald-400">Resolution:</strong> Gradle could not download it, and the new Android CLI split the <code class="font-mono text-xs px-1 rounded bg-slate-100 dark:bg-slate-800">ndk;version</code> name at the semicolon. Installed that exact NDK through the SDK tools and set Flutter's SDK path; the app then built and installed on my phone.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2388,6 +2698,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
         <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           <p>The project began with only a DHT11 and an LDR, and it was uncertain whether two basic sensors could support a complete IoT project — ultimately they proved sufficient. The ESP32-C3 now monitors the room, makes appropriate decisions about the lamp and fan, and keeps the user informed remotely.</p>
           <p>The most significant achievement is the <strong class="text-slate-900 dark:text-white">organisation of the firmware</strong>. Dividing the work into eight event-driven tasks made the system stable and predictable: the sensor keeps reading while Wi-Fi reconnects, a voice command is processed even while an alert is active, and an OTA update cannot interrupt any critical operation. Routing every actuator change through a single queue also eliminated an entire class of concurrency bugs by design.</p>
+          <p>I also completed the <strong class="text-slate-900 dark:text-white">bonus challenge</strong> with my own Flutter app. It reads and controls the board through the RainMaker REST API while the board keeps using MQTT, which made it clear how the cloud sits between the two halves: the device and the phone never talk directly, and the cloud's stored parameters are the state both sides work from.</p>
           <p>The build also taught lessons beyond the labs: boot-time pin behaviour matters, cloud services change their defaults between versions, and a sensor-fault alert proved its worth the moment a wire first came loose.</p>
         </div>
 
@@ -2401,6 +2712,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
             <li class="flex items-start gap-2"><span>✓</span><span>ESP Insights dashboard with custom metrics.</span></li>
             <li class="flex items-start gap-2"><span>✓</span><span>A reset and reconnect button.</span></li>
             <li class="flex items-start gap-2"><span>✓</span><span>Automatic, nonblocking recovery from Wi-Fi drops and power cuts.</span></li>
+            <li class="flex items-start gap-2 pt-2 border-t border-emerald-500/30"><span>★</span><span><strong>Bonus:</strong> custom Flutter app — MQTT device→cloud, HTTP REST cloud→app.</span></li>
           </ul>
         </div>
       </div>
@@ -2413,6 +2725,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
             <li>Add a PIR sensor so the lamp and fan run only when the room is occupied.</li>
             <li>Add a thermostat-type device so Google Home can also display room temperature.</li>
             <li>Use deep sleep between readings for battery operation.</li>
+            <li>Give the custom app true background notifications (e.g. Firebase Cloud Messaging) instead of polling, and an iOS build.</li>
           </ul>
         </div>
 
@@ -2423,6 +2736,8 @@ display    2    ulTaskNotifyTake(1 s)</pre>
             <li>Espressif Systems, <em>ESP-IDF Programming Guide (ESP32-C3)</em>.</li>
             <li>Espressif Systems, <em>ESP RainMaker documentation</em>.</li>
             <li>Espressif Systems, <em>ESP Insights documentation</em>.</li>
+            <li>Espressif Systems, <em>ESP RainMaker REST API reference</em> (api.rainmaker.espressif.com).</li>
+            <li>Google, <em>Flutter documentation</em> (flutter.dev).</li>
             <li>FreeRTOS, <em>Mastering the FreeRTOS Real Time Kernel</em>.</li>
             <li>Aosong, <em>DHT11 Humidity &amp; Temperature Sensor datasheet</em>.</li>
             <li>NOAA National Weather Service, <em>The Heat Index Equation (Rothfusz regression)</em>.</li>
