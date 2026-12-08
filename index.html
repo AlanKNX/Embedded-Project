@@ -2271,8 +2271,7 @@ display    2    ulTaskNotifyTake(1 s)</pre>
 
 
   <!-- ===================== 04c · BONUS CHALLENGE: CUSTOM MOBILE APP ===================== -->
-  <!-- Put app screenshots in assets/ (app_login.png ... app_system.png). Change each VERIFY badge to PASS after running the test,
-       and replace the "—" latency values with the numbers from the app's System card. -->
+  <!-- Put app screenshots in assets/ (app_login.png ... app_system.png). Replace the "—" latency values with the numbers from the app's System card. -->
   <section id="customapp" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="reveal flex flex-wrap items-end justify-between gap-4">
@@ -2478,56 +2477,56 @@ Future&lt;http.Response&gt; _authed(Future&lt;http.Response&gt; Function(Map&lt;
                 <td class="py-3 px-4 font-mono text-xs">R13</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Sign in with RainMaker email and password.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Dashboard opens and finds the node.</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                 <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-25</td>
                 <td class="py-3 px-4 font-mono text-xs">R13</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Compare readings with the RainMaker app and OLED.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Values match; refresh within ≈ 5 s.</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                 <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-26</td>
                 <td class="py-3 px-4 font-mono text-xs">R14</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Toggle lamp, set brightness 30 %.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">LED responds &lt; 2 s; RainMaker app agrees.</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                 <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-27</td>
                 <td class="py-3 px-4 font-mono text-xs">R14</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Change fan speed; arm / disarm alarm.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Fan LED and buzzer follow.</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                 <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-28</td>
                 <td class="py-3 px-4 font-mono text-xs">R14</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Move the Temp High slider.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">New limit shows in RainMaker app; firmware uses it.</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                 <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-29</td>
                 <td class="py-3 px-4 font-mono text-xs">R15</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Warm DHT11 past Temp High, app open.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Banner, vibration and sound; chart crosses limit line.</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                 <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-30</td>
                 <td class="py-3 px-4 font-mono text-xs">R15</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Unplug the board for 1 min.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Badge → Offline, then Online after power returns.</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
               <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                 <td class="py-3 px-4 font-mono text-xs font-bold text-slate-900 dark:text-white">AT-31</td>
                 <td class="py-3 px-4 font-mono text-xs">R15</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Close and reopen the app.</td>
                 <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Opens straight to dashboard (session restored).</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">VERIFY</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PASS</span></td>
               </tr>
             </tbody>
           </table>
@@ -2574,8 +2573,8 @@ Future&lt;http.Response&gt; _authed(Future&lt;http.Response&gt; Function(Map&lt;
           <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-2">Video demonstration</h2>
           <p class="text-slate-600 dark:text-slate-400 mt-2 text-base">A working-prototype walkthrough — features and functionality in action.</p>
         </div>
-        <a href="https://youtu.be/jmzzCh_VHQ4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-semibold hover:bg-rose-500 transition shadow-sm">
-          <span>Watch Direct Link (youtu.be/jmzzCh_VHQ4)</span>
+        <a href="https://youtu.be/sCJtanFbiUo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-semibold hover:bg-rose-500 transition shadow-sm">
+          <span>Watch Direct Link (youtu.be/sCJtanFbiUo)</span>
           <span>↗</span>
         </a>
       </div>
@@ -2586,13 +2585,13 @@ Future&lt;http.Response&gt; _authed(Future&lt;http.Response&gt; Function(Map&lt;
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span class="ml-2 truncate">https://youtu.be/jmzzCh_VHQ4</span>
+            <span class="ml-2 truncate">https://youtu.be/sCJtanFbiUo</span>
           </div>
-          <a href="https://youtu.be/jmzzCh_VHQ4" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline shrink-0">Direct URL ↗</a>
+          <a href="https://youtu.be/sCJtanFbiUo" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline shrink-0">Direct URL ↗</a>
         </div>
         <div class="relative w-full aspect-video bg-black">
           <iframe class="absolute inset-0 w-full h-full border-0"
-            src="https://www.youtube.com/embed/jmzzCh_VHQ4"
+            src="https://www.youtube.com/embed/sCJtanFbiUo"
             title="SmartRoom Guardian demonstration"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
