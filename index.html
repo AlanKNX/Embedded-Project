@@ -2434,9 +2434,15 @@ display    2    ulTaskNotifyTake(1 s)</pre>
             Instead of relying only on the RainMaker app, I built my own Android app in Flutter. The board did not change: it still talks to the cloud over <strong class="text-slate-900 dark:text-white">MQTT</strong>, and my app talks to the same cloud through the RainMaker <strong class="text-slate-900 dark:text-white">HTTP REST API</strong>, which is exactly the split the bonus asks for.
           </p>
         </div>
-        <a href="https://github.com/BrnedonLee0128/smartroom-guardian/tree/main/mobile_app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold hover:bg-amber-400 transition shadow-sm">
-          <span>App source (mobile_app/)</span><span>↗</span>
-        </a>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://github.com/BrnedonLee0128/smartroom-guardian/releases/latest" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-xs sm:text-sm font-bold hover:brightness-110 transition shadow-lg shadow-amber-500/25">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+            <span>Download APK (Android)</span>
+          </a>
+          <a href="https://github.com/BrnedonLee0128/smartroom-guardian/tree/main/mobile_app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 border border-amber-500/40 text-xs sm:text-sm font-semibold hover:bg-amber-500/10 transition shadow-sm">
+            <span>App source (mobile_app/)</span><span>↗</span>
+          </a>
+        </div>
       </div>
 
       <!-- Architecture -->
@@ -2485,6 +2491,9 @@ display    2    ulTaskNotifyTake(1 s)</pre>
           <p class="text-sm text-slate-600 dark:text-slate-300">A 20-second walk through every screen: login, live readings and charts, lamp / fan / alarm controls, threshold sliders, alerts and the System card.</p>
           <p class="text-sm text-slate-600 dark:text-slate-300">The board's response to app commands, the alert, the offline badge and session restore are shown in the screenshots below (B1–B6) and verified in tests AT-24 to AT-31.</p>
           <a href="assets/app_tour.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold hover:bg-amber-400 transition">Open video full screen ↗</a>
+          <div class="rounded-xl p-3 bg-amber-500/10 border border-amber-500/30 text-xs text-slate-700 dark:text-slate-300">
+            <strong class="text-slate-900 dark:text-white">Try it yourself:</strong> download the APK from <a href="https://github.com/BrnedonLee0128/smartroom-guardian/releases/latest" target="_blank" rel="noopener" class="text-amber-700 dark:text-amber-300 font-semibold hover:underline">GitHub Releases</a>, allow “Install unknown apps”, install, and sign in with the RainMaker account that owns the board.
+          </div>
         </div>
       </div>
 
